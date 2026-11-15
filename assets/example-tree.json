@@ -1,0 +1,138 @@
+{
+  "title": "The Example Family",
+  "title_alt": "משפחת דוגמה",
+  "subtitle": "Fictional example · paternal line of Noa Example",
+  "intro": "A made-up family that shows every feature of the page. Every person is tied to a record; the colour of each chip shows how solid that link is.",
+  "root": "noa",
+  "root_label": "Noa",
+  "highlight": "paternal",
+  "highlight_label": "Example surname line",
+  "facts": [
+    {
+      "big": "5 generations",
+      "text": "back to [Shlomo Example](CENSUS1897), born about 1850"
+    },
+    {
+      "big": "3 records",
+      "text": "a census, a marriage register and a headstone"
+    }
+  ],
+  "access_notes": [
+    "FamilySearch links need a free FamilySearch account."
+  ],
+  "sources": {
+    "MAR1921": {
+      "url": "https://example.org/register/1921/marriages/14",
+      "title": "Town X Jewish marriages 1921, no. 14 (image)",
+      "kind": "Civil and religious registers",
+      "access": "free account"
+    },
+    "CENSUS1897": {
+      "url": "https://example.org/census/1897/town-x/page-33",
+      "title": "1897 census, Town X, page 33 (image)",
+      "kind": "Censuses"
+    },
+    "GRAVE_DAVID": {
+      "url": "https://example.org/grave/12345",
+      "title": "Headstone of David Example, Old Cemetery",
+      "kind": "Burial registers and graves"
+    },
+    "TREE_GENI": {
+      "url": "https://example.org/tree/profile/987",
+      "title": "Compiled online tree: “Yosef Example”",
+      "kind": "Compiled trees (leads only)"
+    }
+  },
+  "people": {
+    "noa": {
+      "name": "Noa Example",
+      "years": "1990",
+      "living": true,
+      "father": "avi",
+      "mother": "rina",
+      "text": "The starting person. Living people are shown without details."
+    },
+    "avi": {
+      "name": "Avi Example",
+      "years": "1958",
+      "living": true,
+      "father": "david",
+      "mother": "sara",
+      "text": "Living; no details shown."
+    },
+    "rina": {
+      "name": "Rina Other",
+      "years": "1960",
+      "living": true,
+      "text": "Living; no details shown."
+    },
+    "david": {
+      "name": "דוד דוגמה",
+      "full": "דוד בן יוסף דוגמה",
+      "alt": "David Example",
+      "years": "1922–1990",
+      "place": "Town X → Tel Aviv",
+      "status": "ok",
+      "when": "born 3 Mar 1922, Town X; died 1990",
+      "father": "yosef",
+      "mother": "lea",
+      "text": "[His headstone reads “David son of Yosef”, died 1990](GRAVE_DAVID). The family says he was named after a grandfather {family}.",
+      "siblings": [
+        {
+          "name": "Miriam",
+          "years": "1924",
+          "text": "Remembered by the family {family}; no record found yet.",
+          "possible": true
+        }
+      ]
+    },
+    "sara": {
+      "name": "Sara Example",
+      "years": "c.1925–2001",
+      "status": "lead",
+      "text": "Her maiden name is remembered as Cohen {family}; no record found yet."
+    },
+    "yosef": {
+      "name": "יוסף דוגמה",
+      "alt": "Yosef Example",
+      "years": "c.1890–?",
+      "place": "Town X",
+      "status": "strong",
+      "when": "born about 1890",
+      "father": "shlomo",
+      "link": "uncertain",
+      "text": "[He married Lea, daughter of Moshe, in 1921](MAR1921); [the 1897 census lists a Yosef, aged 7, son of Shlomo](CENSUS1897). The two records agree on the town and the age, but neither names both his father and his wife, so the link is Strong, not Confirmed. <<TREE_GENI>>"
+    },
+    "lea": {
+      "name": "Lea",
+      "years": "",
+      "status": "ok",
+      "text": "[Named as Yosef's bride, daughter of Moshe, in the 1921 marriage register](MAR1921)."
+    },
+    "shlomo": {
+      "name": "Shlomo Example",
+      "years": "c.1850",
+      "status": "lead",
+      "text": "[A Shlomo, aged 47, heads the household in 1897](CENSUS1897). Whether he is Yosef's father depends on that household being the right one, so the link is drawn dashed."
+    }
+  },
+  "questions": [
+    {
+      "q": "Was Shlomo really Yosef's father?",
+      "detail": "Yosef's death record, if it can be found, should name his father."
+    }
+  ],
+  "searched": [
+    {
+      "what": "Town X births 1888–1892",
+      "result": "Register not preserved for these years, per the archive's catalogue."
+    }
+  ],
+  "versions": [
+    {
+      "v": 1,
+      "date": "1 Jan 2026",
+      "notes": "First version: the family's knowledge, with a record for each person where one was found."
+    }
+  ]
+}

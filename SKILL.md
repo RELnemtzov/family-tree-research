@@ -1,0 +1,213 @@
+---
+name: family-tree-research
+description: Builds a deep, verified family tree from records, gravestones, censuses and old newspapers, linking every fact to its source. Use for any genealogy, ancestry, roots or family-tree request.
+---
+
+# Family tree research
+
+Build a deep, verified family tree with the user, and publish it as a private web page that the family can read and share. The page has a pedigree chart, a "Records & sources" tab, and a link on every statement to the record behind it.
+
+What makes this valuable is honesty about evidence. Online genealogy is full of copied, unsourced trees. A page the family can trust says, for every person, what is proven, what is likely, and what is only remembered. It also says what was searched and not found.
+
+## Ground rules
+
+Each rule comes with its reason, so you can apply it sensibly in cases it doesn't name.
+
+- **Cite or label everything.** Every statement about a person is either a link to its source, or tagged `{family}` as family memory, or worded plainly as your own deduction ("so … by deduction"). The reader must always be able to tell which of the three it is.
+- **Keep the three grades apart.** **Confirmed** means a primary record states the link. **Strong** means several independent sources agree, but no single record states the link. **Lead** means a compiled tree, family memory or one indirect source. Online trees (Geni, MyHeritage, FamilySearch Family Tree, Ancestry) never make anything Confirmed, however many of them agree, because they usually copy each other. See `references/evidence.md`.
+- **Open the record yourself before you upgrade a link.** Search indexes, AI transcriptions and subagents all misread. Someone with the same name but a different wife is the classic trap. Quote the record's own words in the text.
+- **Protect the living.** For people who may still be alive, use only archival and published records. Never put current addresses, phone numbers, ID or passport numbers, or scans of identity documents on the page; describe such a document in words instead. Mark these people `living`: their box shows the name and, at most, a birth year, with no place, life details or siblings. `build_tree.py` warns about anything more.
+- **The user's accounts are theirs.** The user logs in to sites themselves. If they paste a password into the chat, don't write it to any file or pass it to subagents. Don't buy anything, start trials, send messages, change settings or edit public trees. Never solve a CAPTCHA: leave the tab open, log it in `NEEDS_TICK.txt`, and ask the user to tick it. See `references/browser.md`.
+- **Save the work in a lasting folder.** Temporary folders get cleaned up, and losing the data file means rebuilding the page by hand. Keep everything in the research folder described below, and back up each version.
+- **Move fast, and in parallel.** Users of this skill want depth and speed. Send independent searches together, give separate branches to subagents, publish early, and improve in versions.
+
+## Workflow
+
+### 1. Kick-off: one short round of questions
+
+Ask these in one message, and say that "don't know" is a fine answer:
+
+1. Whose tree it is (the starting person), and which lines: father's side, mother's side, or all.
+2. Names, in the original script too (Hebrew, Yiddish, Russian and so on), with any nicknames, places and approximate dates for parents, grandparents and great-grandparents.
+3. Documents at home: certificates, ID cards that list parents' names, ketubot, passports, school certificates and CVs, letters, photos of headstones.
+4. Whether a relative researched the family before. Their emails, PDFs, a website (even a dead one), a GEDCOM file or a MyHeritage or Geni tree can save weeks.
+5. Which genealogy sites they have accounts on, or are willing to open free accounts on: FamilySearch, JewishGen, MyHeritage, Geni, Ancestry.
+6. Who will see the page. Living relatives' names are fine; their details are not.
+7. Any goal beyond curiosity, such as proving descent for a citizenship application. This changes which records matter most: original archive certificates beat everything else.
+
+If the user has already given most of this, don't ask again: start. Ask whatever is still missing in your version 1 report, and keep a list of the open items in `research-log.md`.
+
+### 2. Set up the research folder
+
+Use a lasting place, not a temp folder. The research folder is `~/family-tree/<family-name>/` (for example `~/family-tree/rosen/`), and it holds:
+
+```
+tree.json            the single source of truth for the page (schema: references/tree-json.md)
+research-log.md      running notes: findings, conflicts, searched-not-found, ideas
+versions/vN.html     every published version, plus tree-vN.json
+agents/<branch>/     each subagent's brief.md and results.json
+docs/                documents the family shares, and text you extract from them
+NEEDS_TICK.txt       one line per item waiting for the user: time, tab id, URL, what is needed
+```
+
+Write `tree.json` fresh, using `assets/example-tree.json` as a model. Don't copy it: its people and sources are fictional, and leftovers end up on the page.
+
+Keep `research-log.md` as dated entries:
+
+- what the user told you, and when;
+- each finding with its link;
+- conflicts;
+- every source tried: the site or archive, the query, and the result (found, nothing, or blocked);
+- open questions for the family;
+- useful sources that this skill doesn't list, so the user can pass them on to whoever shared it.
+
+The scripts in this skill's `scripts/` folder are run from the research folder by their full path.
+
+### 3. Version 1: what the family knows
+
+Before any research, turn the kick-off answers into `tree.json`. The user sees their tree within minutes and can correct names before you spend hours searching for the wrong ones.
+
+- Each deceased person is graded Lead, with their text tagged `{family}`. Living people are marked `living`.
+- If the tree follows one side only, still give the other parent of the starting person a box, with no ancestors, so the couple reads correctly.
+- Don't invent spellings in another script. Fill `alt` or `title_alt` only with forms the user gave you or a record shows; ask for the rest.
+- Leave `facts`, `sources` and `access_notes` empty until there are records to cite.
+- Set `root_label` to the starting person's first name, since the page will be shared. Without `start`, the page opens on the first ancestor who is not living.
+
+Then build and publish it (step 7).
+
+### 4. Research, branch by branch, working backwards
+
+Start from the most recent generation that has records and go up one generation at a time. The records that name parents are the stepping stones:
+
+- death and burial records;
+- marriage registers;
+- Pages of Testimony and other memorial forms;
+- immigration, naturalisation and passport files;
+- ID cards and population registers;
+- headstones that give the father's name.
+
+Each one hands you the next generation's names. Then check the siblings, because a brother's records often name parents that your ancestor's records don't.
+
+`references/sources.md` lists where to look by country and record type, what free accounts unlock, and how to cite each site so the link opens the record itself rather than a search page.
+
+**Run branches in parallel.** Once version 1 is up, start one subagent per branch (a surname line, or one region's archives), usually 3 to 6 at a time. Each gets a written brief and writes `results.json`. `references/agents.md` has the brief template and the result format. While they work, research the most important gap yourself, then merge and verify what they return.
+
+**Watch for these traps:**
+
+- Name forms change between languages and documents. For example, Hebrew "Tzipora" may be Yiddish "Feiga" for the same woman; Russian "Girsh" is "Hirsh"; Lithuanian adds -aitė and -ienė to women's surnames. Many Israelis Hebraised their surnames in the 1940s to 1960s.
+- Birth years drift by one to three years between documents.
+- Russian Empire dates before 1918 are in the Julian calendar.
+- A compiled tree may give a married name as a maiden name.
+- Two cousins with the same name, named after the same grandparent, are easy to merge by mistake.
+
+`references/evidence.md` covers each of these.
+
+### 5. Verify and grade
+
+For each finding, before it goes on the page:
+
+- Open the record (the image if there is one) and read it yourself. Note the exact words, the date, the place, and who else is named.
+- Check that it fits: age, place, spouse, other children. One mismatch is a reason to keep it as a Lead and say why.
+- Grade the person: Confirmed, Strong or Lead. Grade the line to their parents too: set `"link": "uncertain"` on the child when that link is not proven, and the chart draws it dashed.
+- If records disagree with each other or with the family, say so in the text and give both. Don't silently pick one.
+- Write negative results into `searched` in `tree.json`: which register, which years, "not found" or "not preserved". This stops the next session from repeating the search. A site that blocked you, or whose search was broken, has not been searched: record "not searched (blocked)" and put the search on the user's list.
+
+### 6. Write each person's text
+
+Write short, plain sentences. Each claim is a link: `[the record says this](SOURCE_KEY)`. Lead with what the records say, then what follows from them, then what is missing. For example:
+
+> [The 1921 marriage register names the groom's father as “Shlomo, merchant”](MAR1921); [the 1897 census lists a Yosef, aged 7, in Shlomo's household](CENSUS1897). The age and town agree, so this is very likely the same Yosef, though no record states it. No death record found yet.
+
+Quote the record's own wording in quotation marks where it matters, such as names, occupations and relationships. Put repeated sources in `sources` with a key and cite them by that key. Use `<<KEY1,KEY2>>` for supporting "also:" links. Keep box names short and put the long form in `full`.
+
+### 7. Build, check, publish, back up
+
+```bash
+S=<this skill's folder>/scripts
+python3 $S/build_tree.py tree.json family-tree.html      # validates the data and builds the page
+node $S/check_page.mjs family-tree.html shot.png          # JS errors, overlapping boxes, phone width; screenshot
+python3 $S/check_links.py tree.json                       # broken links (BLOCKED usually means "works in a browser")
+cp family-tree.html versions/vN.html; cp tree.json versions/tree-vN.json   # N = this version's number
+```
+
+Fix every ERROR from `build_tree.py`. Read the warnings: uncited people and possible private data matter. `check_page.mjs` writes three screenshots (the tree, the Records tab, and phone width); look at all three.
+
+Then publish. With the Artifact tool, publish `family-tree.html` and keep republishing the same file path, which keeps the same private URL. Without it, give the user the HTML file. Add a line to `versions` in `tree.json` for each release, so the Changes section tells readers what is new.
+
+The page lays itself out from the father and mother links, so you never position boxes by hand. To change the page, change `tree.json` and rebuild; never edit the built HTML. The chart shows direct ancestors. Brothers and sisters appear behind the "+" on each box, and spouses who are not ancestors belong in the text.
+
+### 8. Report to the user
+
+Keep it short, in this order:
+
+- What is new in this version, with the most important findings first.
+- What got upgraded or downgraded, and why.
+- Conflicts found.
+- What needs them:
+  - CAPTCHAs to tick or logins to make;
+  - searches to run by hand, on sites that blocked you, with the exact names and spellings;
+  - paid records worth buying;
+  - archive requests to send (offer to draft them; the user sends them; see section 9 of `references/sources.md`);
+  - questions for older relatives.
+- Sources in `references/sources.md` that fit this family and haven't been tried yet, most promising first.
+- The page link.
+
+### 9. Optional: find relatives who share an ancestor
+
+Once the tree reaches the great-grandparents, offer this once, in one sentence, at the end of a report. If the user says no or doesn't answer, don't raise it again.
+
+A small matching service compares the trees that users choose to send. When two trees share an ancestor, it emails both people. Each gets the other's email address only after both say yes. The service receives only the great-grandparents and earlier who have died: their names, birth and death years, places, generation and record links. It never receives the tree's text and notes, living people, or contact details from the tree; the only address it gets is the one the user gives it. Every email it sends has a link to delete the data.
+
+If the user wants it:
+
+```bash
+python3 $S/make_share.py tree.json                     # writes share.json and prints who is in it
+python3 $S/make_share.py tree.json --died ID,ID        # also includes held-back people the user says have died
+python3 $S/make_share.py tree.json --send EMAIL        # sends it; only after the user has said yes
+```
+
+1. Run the first command and show the user the printed list. Say plainly what is sent, and that email addresses are exchanged only if both sides agree.
+2. If the script held anyone back (born less than 100 years ago, with no death year), show those names and ask which of them have died. Run it again with `--died` and their IDs, and record each death in `tree.json` as family memory. Never include anyone the user isn't sure about.
+3. Ask for their email address and a clear yes to sending this list.
+4. Send it, with the same `--died` IDs. Add `--lang he` if the conversation is in Hebrew, so that the service writes to them in Hebrew. The service emails them a confirmation link, and nothing is matched until they click it.
+
+If you can't make web requests (on claude.ai without network access, for example), give the user `share.json` and the upload page, https://ancestors.stararrow.ai/, where they can send it themselves.
+
+## Questions users often ask, and how to answer them
+
+- **"Is there official proof that X is Y?"** Build a proof chain: a short table of records in time order. For each record, give what it states and which link it makes, and mark the weakest link. Rank the evidence by formality: original registers and government files (immigration, passport, citizenship, ID) come before burial-society registers, which come before headstones and newspaper notices, which come before trees. Say plainly if a step rests on deduction, and name the record that would close the gap and where it is held.
+- **"When does name X first appear?"** Search each record type in date order and give the earliest hit, with its link. Say what was searched, because "earliest found" is not "earliest existing".
+- **"Here is a document or file. What's new in it?"** Compare it item by item with `tree.json` and sort every item into:
+  - confirms what we have;
+  - new;
+  - conflicts with the records.
+
+  A relative's written history is family testimony (`{family}`). The document scans inside it are evidence: grade those by what they are.
+- **"Can I get citizenship through my ancestor?"** Don't give a legal ruling; map the route. Find the government's own page and the law it cites, list the documents it asks for, and set them against what the tree already proves and what must still be ordered. Common routes for descendants of Jews who were persecuted or emigrated:
+  - Germany: Article 116(2) of the Basic Law, and § 15 of the Nationality Act. Applications go to the Federal Office of Administration (BVA).
+  - Austria: § 58c of the Citizenship Act.
+  - Lithuania: an ancestor who was a citizen before 15 June 1940.
+  - Poland: confirmation of citizenship, which turns on whether and when the ancestor lost it.
+
+  Rules and conditions change. Cite the official page with the date you read it, and suggest a specialist lawyer for anything unclear.
+- **"Which sources did we use, and what's left?"** Answer from the sources-tried list in `research-log.md`: what each source gave, including "nothing" and "blocked". Mark which sources came from `references/sources.md` and which were found during the research, then list the sources in that file that fit the family but haven't been tried.
+- **"My late relative researched this."** With permission, inventory their material in a separate, read-only pass (the brief is in `references/agents.md`). Recover dead websites with `scripts/wayback_dump.py` (the Internet Archive keeps old pages and uploaded PDFs). Then compare their findings with the records: their gaps are often exactly what your search can fill, and your records can fill theirs.
+
+## Bundled files
+
+| File | Use it for |
+|---|---|
+| `references/evidence.md` | Grades, proof chains, names, dates, compiled-tree pitfalls. Read it before your first grading. |
+| `references/sources.md` | Where to search, by region and record type; how to request records from archives; how to cite each site. Read it when planning research. |
+| `references/agents.md` | Subagent brief template, `results.json` format, a brief for inventorying prior research. |
+| `references/browser.md` | Working in the user's logged-in browser: own tabs, CAPTCHAs, remote-debugging setup. |
+| `references/tree-json.md` | Every field of `tree.json` and its markup. |
+| `assets/template.html` | The page; `build_tree.py` fills it in. |
+| `assets/example-tree.json` | A small fictional tree showing every feature. |
+| `scripts/build_tree.py` | Validate `tree.json` and build the page. |
+| `scripts/check_page.mjs` | Headless-Chrome check and screenshot (Node 22+). |
+| `scripts/check_links.py` | Link check. |
+| `scripts/browser_tab.mjs` | Open, read, evaluate and close own tabs in the user's Chrome. |
+| `scripts/nli_press.mjs` | Search Israel's historical Jewish newspapers and read articles. |
+| `scripts/wayback_dump.py` | List and download an archived website. |
+| `scripts/make_share.py` | Make `share.json` for finding relatives who share an ancestor, and send it once the user agrees. |
