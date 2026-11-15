@@ -1,5 +1,13 @@
 # Changes
 
+## 16.11.2026
+- Research now goes in rounds. Each round starts with `build_tree.py --plan`, which lists the weak links that hold back the most people and the frontier of ancestors whose parents are unknown; the round names the record that would settle each target, searches every source likely to hold it, and plans again.
+- Climbing: each ancestor who reaches Strong or Confirmed becomes a new starting point. Leads get one confirming round before anything is built on them; branches stop when records run out, the evidence drops to Lead, or two rounds bring nothing new while every likely source has been searched or listed as blocked or to request.
+- New rule: nobody is more certain than the weakest link between them and the starting person, and an unproven link holds everyone above it at Strong. `tree.json` keeps each person's own grade; `build_tree.py` shows anyone above a weaker link at that link's grade, adds a line saying why, and prints a `held` line per weak link. Existing trees build as before; some people may now show at a lower grade, and they rise again when the link below them is confirmed.
+- Confirmed now also requires that conflicting records about the link are explained.
+- A review before each version: a separate subagent tries to disprove every Confirmed and Strong person (reviewer brief and `review.json` in `references/agents.md`).
+- "When the search is enough": the reasonably exhaustive search of the Genealogical Proof Standard (`references/evidence.md`, section 8).
+
 ## 12.11.2026
 - Shorter description (under 200 characters), so the skill can be uploaded to claude.ai.
 - New optional last step: find relatives who share an ancestor. `scripts/make_share.py` writes `share.json` (great-grandparents and earlier who have died: names, years, places, record links) and shows who is in it; once the user agrees, it sends the file to a small matching service. Email addresses are exchanged only after both sides say yes.

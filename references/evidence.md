@@ -8,6 +8,7 @@
 5. Dates and ages
 6. Compiled trees: what goes wrong
 7. Conflicts and negative results
+8. When the search is enough
 
 ## 1. The three grades, and family memory
 
@@ -17,7 +18,13 @@
 | **Strong** (`strong`) | Several independent sources agree, and no single one states the link. | A census household plus a marriage record that agree on names, ages and town. |
 | **Lead** (`lead`) | Only a compiled tree, family memory, or one indirect source. | A Geni profile; "grandma always said…"; a same-named person in the right town. |
 
-The grade applies to the person, meaning that this is the right person in the right place in the tree. The link to their parents can be weaker than the person's own grade: set `"link": "uncertain"` on the child and the chart draws that line dashed.
+`status` grades the person's own records: that this is the right person, and the parent of the person below them. Their place in the tree also depends on everyone below them (next paragraph). The link to their parents can be weaker than the person's own grade: set `"link": "uncertain"` on the child and the chart draws that line dashed.
+
+**Nobody is more certain than the weakest link below them.** A person's place in the tree is reached through everyone between them and the starting person. So their place can't be more certain than the lowest grade on that path, and an unproven link holds everyone above it at Strong at most.
+
+This holds however well documented the person is. A rabbi known from newspapers, books and a census is certainly real. But if his only tie to the family is a granddaughter graded Strong, his place in this tree is Strong.
+
+Grade each person on their own records in `tree.json`. `build_tree.py` shows anyone above a weaker link at that link's grade, and adds a line naming the link. When the weak link is confirmed, everyone above it rises with it. `build_tree.py --plan` lists the weak links that hold back the most people: they are the best targets for the next round.
 
 **Family memory** (`{family}`) is evidence, and often the only lead into a branch. Record who said it and when, in `research-log.md`. On the page, tag it and never phrase it as fact. When a record later confirms it, replace the tag with the link. When a record contradicts it, keep both and say so; families are often right about the person and wrong about the details.
 
@@ -100,6 +107,17 @@ The same person is often written differently from one record to the next:
 
 ## 7. Conflicts and negative results
 
-- **Conflicts.** Put conflicts in the person's text, plainly: "The family dates her death to 1951; the burial register gives 3 March 1953." Use the record's date in the box, and add a question to `questions` if it matters.
+- **Conflicts.** A conflict about the link itself (which parents, or whether two names are one person) must be resolved before the link is Confirmed: explain why one record is right and the other wrong, or keep the person Strong. Put conflicts in the person's text, plainly: "The family dates her death to 1951; the burial register gives 3 March 1953." Use the record's date in the box, and add a question to `questions` if it matters.
 - **Negative results.** Put them in `searched`, with the register, the years and the outcome. Distinguish "searched, not found" from "records not preserved for these years", and both from "not searched: the site blocked us". When an archive answers a request, cite its letter in `research-log.md`.
 - **Absence.** A missing record is weak evidence. Registers have gaps, people registered late or elsewhere, and births were sometimes registered in the mother's home town.
+
+## 8. When the search is enough
+
+Genealogists hold a conclusion to the Genealogical Proof Standard. Its first test is a "reasonably exhaustive" search. A search is reasonably exhaustive when:
+
+- every source likely to hold the record has been searched: the registers, burial records, censuses, immigration files, newspapers and testimony for that place and period, not only the convenient databases;
+- each was searched in every name form (section 4), for the person, their brothers and sisters, and their spouse;
+- the records that should exist but weren't found are listed in `searched`, with the reason ("not preserved for 1880–1890", "not indexed; request from the archive");
+- and new searches have stopped changing the answer.
+
+Until then, a conclusion is provisional, and the page should say what is still to be searched. The other tests follow from the rest of this file: complete citations, correlation of the evidence, conflicts resolved (or the conclusion kept below Confirmed), and a written conclusion that explains the reasoning.

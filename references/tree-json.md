@@ -35,9 +35,9 @@
 | `years` | The box's years line ("c.1850–1912"). |
 | `place` | The box's place line ("Odessa → Haifa"). |
 | `when` | The detail panel's life line ("born 3 Mar 1922, Town X; died 1990"). |
-| `status` | `ok` (Confirmed), `strong` or `lead`. Leave it out for living people. |
+| `status` | `ok` (Confirmed), `strong` or `lead`: the grade of the person's own records. Leave it out for living people. The page shows the lower of this and the weakest link below them, with a line saying why. |
 | `father`, `mother` | Ids of the parents. They drive the whole layout, so never position boxes by hand. |
-| `link` | `"uncertain"`: the link from this person up to their parents is not proven, and is drawn dashed. |
+| `link` | `"uncertain"`: the link from this person up to their parents is not proven, and is drawn dashed. Everyone above it is shown at Strong at most. When only one parent's link is unproven, grade that parent by it instead (the mother Strong, say) and explain in their text. |
 | `living` | `true`: dashed box, with no place and no siblings. Give a living person only `name`, an optional birth `years`, parents, and a one-line `text`. |
 | `rel` | Override the computed relationship ("Great-grandmother"). |
 | `text` | What is known, with markup (below). |

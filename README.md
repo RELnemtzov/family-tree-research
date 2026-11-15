@@ -33,7 +33,7 @@ Just ask, for example:
 
 > Build my family tree on my father's side. My father is David Cohen, born in Haifa in 1960; his father was Moshe Cohen.
 
-It works in versions: you get a first tree quickly, then it goes deeper with each round.
+It works in rounds. You get a first tree within minutes. Each round then goes after the weakest link or the next generation up, and before each new version a separate reviewer tries to disprove every person marked Confirmed or Strong.
 
 ## Finding relatives (optional)
 
