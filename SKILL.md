@@ -30,12 +30,13 @@ Each rule comes with its reason, so you can apply it sensibly in cases it doesn'
 Ask these in one message, and say that "don't know" is a fine answer:
 
 1. Whose tree it is (the starting person), and which lines: father's side, mother's side, or all.
-2. Names, in the original script too (Hebrew, Yiddish, Russian and so on), with any nicknames, places and approximate dates for parents, grandparents and great-grandparents.
-3. Documents at home: certificates, ID cards that list parents' names, ketubot, passports, school certificates and CVs, letters, photos of headstones.
-4. Whether a relative researched the family before. Their emails, PDFs, a website (even a dead one), a GEDCOM file or a MyHeritage or Geni tree can save weeks.
-5. Which genealogy sites they have accounts on, or are willing to open free accounts on: FamilySearch, JewishGen, MyHeritage, Geni, Ancestry.
-6. Who will see the page. Living relatives' names are fine; their details are not.
-7. Any goal beyond curiosity, such as proving descent for a citizenship application. This changes which records matter most: original archive certificates beat everything else.
+2. Where each line lived before it reached where the family lives now: the country, town or community. This decides which archives and languages matter. A family from Meknes is in French, Hebrew and Arabic records; one from Vilna in Russian, Polish and Yiddish ones.
+3. Names as they were written, in every language the family used: Hebrew, and the local forms (for example French or Arabic in North Africa, Yiddish or Russian in Eastern Europe). Add any nicknames and approximate dates for parents, grandparents and great-grandparents.
+4. Documents at home: certificates, ID cards that list parents' names, ketubot, passports, school certificates and CVs, letters, photos of headstones.
+5. Whether a relative researched the family before. Their emails, PDFs, a website (even a dead one), a GEDCOM file or a MyHeritage or Geni tree can save weeks.
+6. Which genealogy sites they have accounts on, or are willing to open free accounts on: FamilySearch, JewishGen, MyHeritage, Geni, Ancestry, and Geneanet for families from France or French North Africa.
+7. Who will see the page. Living relatives' names are fine; their details are not.
+8. Any goal beyond curiosity, such as proving descent for a citizenship application. This changes which records matter most: original archive certificates beat everything else.
 
 If the user has already given most of this, don't ask again: start. Ask whatever is still missing in your version 1 report, and keep a list of the open items in `research-log.md`.
 
@@ -104,7 +105,7 @@ The records that name parents are the stepping stones:
 
 - **Climb only from solid ground.** A Lead gets one round aimed at confirming it. If that fails, the branch stops there, and the Lead goes into `questions` with the record that would confirm it. Generations built on a Lead turn a guess into a family legend. The same goes for a subagent's findings: check them yourself before anyone climbs from them (`references/agents.md`).
 - **The tree doubles every generation.** Climb the lines the user cares about first, usually the surname line, and give each new branch its own subagent, 3 to 6 at a time, the reviewer included. Keep the branches still waiting in `research-log.md`, in order of priority.
-- **Stop a branch** when its records run out, when its evidence drops to Lead with nothing left to try, or when two rounds in a row bring nothing new while every likely source has been searched or listed as blocked or to request. Jewish birth, marriage and death registers in Central and Eastern Europe mostly start between 1784 (Bohemia and Moravia) and the 1850s (Hungary), depending on the country. Before them come revision lists and censuses (in the Russian Empire from 1795), tax lists and the lists of surnames taken (Austria 1787, Prussia 1812), and then rabbinic books, community ledgers and headstones, each graded for what it is. Write in `research-log.md` why the branch stopped, and put the open question in `questions` (with the record that would answer it) or the dead end in `searched`.
+- **Stop a branch** when its records run out, when its evidence drops to Lead with nothing left to try, or when two rounds in a row bring nothing new while every likely source has been searched or listed as blocked or to request. Jewish birth, marriage and death registers in Central and Eastern Europe mostly start between 1784 (Bohemia and Moravia) and the 1850s (Hungary), depending on the country. Before them come revision lists and censuses (in the Russian Empire from 1795), tax lists and the lists of surnames taken (Austria 1787, Prussia 1812), and then rabbinic books, community ledgers and headstones, each graded for what it is. North Africa and the Middle East differ. Algeria's French civil registers start in 1830, but Moroccan Jews could register with the state only optionally, from 1931. Across most of the region the earlier generations are in ketubot, rabbinical-court and community registers, consular registers and headstones (`references/sources.md`, section 7). Write in `research-log.md` why the branch stopped, and put the open question in `questions` (with the record that would answer it) or the dead end in `searched`.
 
 **End the round.** Verify and grade the findings (step 5), update `tree.json`, and plan again. When a round changes the tree, review it, publish a new version and report (steps 7 to 9). Then start the next round, unless the user stops you or the time they gave runs out.
 
@@ -114,9 +115,20 @@ The records that name parents are the stepping stones:
 
 **Watch for these traps:**
 
-- Name forms change between languages and documents. For example, Hebrew "Tzipora" may be Yiddish "Feiga" for the same woman; Russian "Girsh" is "Hirsh"; Lithuanian adds -aitė and -ienė to women's surnames. Many Israelis Hebraised their surnames in the 1940s to 1960s.
+- Name forms change between languages and documents. For example:
+  - Hebrew "Tzipora" may be Yiddish "Feiga" for the same woman;
+  - Russian "Girsh" is "Hirsh";
+  - Lithuanian adds -aitė and -ienė to women's surnames;
+  - in French North Africa, Hebrew "Mas'uda" may be written "Messody" or "Fortunée", and "Hayim" may be "Aimé".
+
+  Many Israelis Hebraised their surnames in the 1940s to 1960s.
+- Naming customs point in opposite directions:
+  - Ashkenazim named children after the dead.
+  - Sephardi and most Mizrahi families named them after *living* grandparents, so a grandchild's name is no sign that the grandparent had died. The eldest son was usually named after his father's father.
+
+  Whenever you use a name as a clue, say which custom you are applying and what it implies, in those words.
 - Birth years drift by one to three years between documents.
-- Russian Empire dates before 1918 are in the Julian calendar.
+- Russian Empire dates before 1918 are in the Julian calendar. In Ottoman lands (Turkey, the Levant, Iraq), documents may use Hijri dates, and from 1840 Rumi dates (`references/evidence.md`, section 5).
 - A compiled tree may give a married name as a maiden name.
 - Two cousins with the same name, named after the same grandparent, are easy to merge by mistake.
 
@@ -182,7 +194,7 @@ Keep it short, in this order:
   - CAPTCHAs to tick or logins to make;
   - searches to run by hand, on sites that blocked you, with the exact names and spellings;
   - paid records worth buying;
-  - archive requests to send (offer to draft them; the user sends them; see section 9 of `references/sources.md`);
+  - archive requests to send (offer to draft them; the user sends them; see section 10 of `references/sources.md`);
   - questions for older relatives.
 - Sources in `references/sources.md` that fit this family and haven't been tried yet, most promising first.
 - The page link.
@@ -218,11 +230,12 @@ If you can't make web requests (on claude.ai without network access, for example
   - conflicts with the records.
 
   A relative's written history is family testimony (`{family}`). The document scans inside it are evidence: grade those by what they are.
-- **"Can I get citizenship through my ancestor?"** Don't give a legal ruling; map the route. Find the government's own page and the law it cites, list the documents it asks for, and set them against what the tree already proves and what must still be ordered. Common routes for descendants of Jews who were persecuted or emigrated:
+- **"Can I get citizenship through my ancestor?"** Don't give a legal ruling; map the route. Find the government's own page and the law it cites, list the documents it asks for, and set them against what the tree already proves and what must still be ordered. Common routes:
   - Germany: Article 116(2) of the Basic Law, and § 15 of the Nationality Act. Applications go to the Federal Office of Administration (BVA).
   - Austria: § 58c of the Citizenship Act.
   - Lithuania: an ancestor who was a citizen before 15 June 1940.
   - Poland: confirmation of citizenship, which turns on whether and when the ancestor lost it.
+  - Spain and Portugal, for descendants of Sephardic Jews: both routes are closed to new applications. Spain's ended on 1 October 2019. Portugal's was repealed by Organic Law 1/2026, in force from 19 May 2026; applications already filed follow the old rules.
 
   Rules and conditions change. Cite the official page with the date you read it, and suggest a specialist lawyer for anything unclear.
 - **"Which sources did we use, and what's left?"** Answer from the sources-tried list in `research-log.md`: what each source gave, including "nothing" and "blocked". Mark which sources came from `references/sources.md` and which were found during the research, then list the sources in that file that fit the family but haven't been tried.

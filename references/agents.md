@@ -27,7 +27,7 @@ Write the reason into `stopped_because`.
 
 ## What we already know (with sources)
 - <fact> — <url>
-- Name forms to search: <Hebrew>, <Yiddish>, <Russian/Polish/Lithuanian transliterations>, <married/maiden>.
+- Name forms to search: <Hebrew>, <the forms used where they lived: Yiddish, Russian, Polish or Lithuanian; or French, Arabic, Italian or Spanish>, <married/maiden>.
 - Towns: <town> (also <variants>), district <...>, country by period <...>.
 
 ## Already searched, nothing found (don't repeat)

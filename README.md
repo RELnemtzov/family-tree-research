@@ -1,6 +1,6 @@
 # Family tree research
 
-A skill for Claude and Codex that builds a deep, verified family tree with you. It asks a few questions about your family, then searches censuses, Jewish community records, gravestones, archives and old newspapers. It builds the tree one generation at a time and links every fact to the record it comes from. Confirmed facts are kept apart from leads and family stories.
+A skill for Claude and Codex that builds a deep, verified family tree with you. It asks a few questions about your family, then searches censuses, Jewish community records, gravestones, archives and old newspapers, from Eastern Europe to North Africa and the Middle East. It builds the tree one generation at a time and links every fact to the record it comes from. Confirmed facts are kept apart from leads and family stories.
 
 Most of the time it works on its own. When a site shows an "I'm not a robot" check, it brings that window to the front and asks you to click.
 
@@ -47,7 +47,7 @@ For people who may still be alive, the skill uses only archival and published re
 
 ## בעברית בקצרה
 
-סקיל ל-Claude ול-Codex שבונה איתכם עץ משפחה מאומת: מפקדי אוכלוסין, רישומי קהילות, מצבות, ארכיונים ועיתונים ישנים, עם קישור למקור לכל פרט.
+סקיל ל-Claude ול-Codex שבונה איתכם עץ משפחה מאומת: מפקדי אוכלוסין, רישומי קהילות, מצבות, ארכיונים ועיתונים ישנים, ממזרח אירופה ועד צפון אפריקה והמזרח התיכון, עם קישור למקור לכל פרט.
 להתקנה ב-claude.ai: מורידים את ה-zip שלמעלה, ונכנסים ל-Customize ← Skills ← + ← Upload a skill. ב-Claude Code וב-Codex: פקודות ה-git clone שלמעלה. אפשר גם פשוט לבקש מהמודל להתקין את הסקיל מהקישור לעמוד הזה.
 
 [Changes](CHANGELOG.md)

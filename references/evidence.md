@@ -69,7 +69,7 @@ Formality matters to users who need proof for official purposes, such as citizen
 
 The same person is often written differently from one record to the next:
 
-- **Hebrew name and everyday name.** Jews often had a Hebrew name for religious use and a Yiddish or local everyday name, sometimes with the same meaning. Common pairs:
+- **Hebrew name and everyday name.** Jews often had a Hebrew name for religious use and an everyday name in the local language, sometimes with the same meaning. Common pairs in Eastern Europe (Hebrew / Yiddish):
 
   | Men | Women |
   |---|---|
@@ -81,18 +81,38 @@ The same person is often written differently from one record to the next:
   | Ephraim / Fishel | |
   | Yehuda / Leib | |
 
-  A headstone or rabbinate record may use the Hebrew name, and a civil record the everyday one. Treat a pairing as evidence only together with matching parents, dates or places, and cite a source for the pairing itself when you rely on it.
+  In French North Africa the civil name was often French (Hebrew / French):
+
+  | Men | Women |
+  |---|---|
+  | Hayim / Aimé | Mas'uda / Messody, Fortunée |
+  | Shalom / Charles | Penina / Perla |
+  | Avraham / Albert | |
+  | Yaakov / Jacques | |
+  | Mordechai / Mardochée | |
+
+  Messody and Fortunée are women's names. The man's name Mas'ud is spelled Messaoud or Massoud in French. One French name can stand for different Hebrew names in different families, so take the pairing from the family's own documents (ketubah, headstone, ID card) rather than from this table. Sephardi families also used Spanish forms, such as Vidal (men) and Vida (women) for Hayim. In Baghdad, women's names of Arabic origin (Farha, Mas'uda) were used beside Hebrew ones (Simha, Mazal).
+
+  A headstone, ketubah or rabbinate record may use the Hebrew name, and a civil record the everyday one. Treat a pairing as evidence only together with matching parents, dates or places, and cite a source for the pairing itself when you rely on it.
 - **Double names** ("Chaya Sara") get split: one document uses the first, another the second.
-- **Transliteration.** Russian has no H, so Hirsh becomes Girsh and Hinda becomes Ginda. Polish sz is sh and cz is ch. German w is v. Hebrew has no vowels, so Goldstein, Goldshtein and Goldsztajn are one surname.
+- **Transliteration.** Russian has no H, so Hirsh becomes Girsh and Hinda becomes Ginda. Polish sz is sh and cz is ch. German w is v. Hebrew has no vowels, so Goldstein, Goldshtein and Goldsztajn are one surname. French spellings of Hebrew and Arabic names use ou for u (Ouaknine, Ouhana), ch for sh (Chalom) and kh for the guttural (Makhlouf), and write Ben joined or apart (Bensoussan, Ben Soussan, Ben-Soussan); search each, since some indexes treat them as different names.
 - **Grammar.** In Lithuanian, a woman's surname takes -aitė, -ytė or -iūtė when unmarried and -ienė when married. In Polish, -ski becomes -ska. In Russian, the patronymic carries the father's name (Movshovich means son of Movsha).
 - **Hebraised surnames.** Many Israelis changed their surname in the 1940s to 1960s, especially civil servants, army officers and professionals. Look for both names in newspaper lists and Israel State Archives files.
-- **Same names in the next generation.** Ashkenazi children were named after dead relatives, so cousins often share a full name. Use spouse, age and place to tell them apart. A child named after a living person is unusual among Ashkenazim and suggests that person had already died.
+- **Surnames.** Sephardi communities took surnames in the Middle Ages, long before the Austrian (1787) and Prussian (1812) surname laws, so a Sephardi surname can run back many generations. Even so, a shared surname alone does not make two people one family.
+- **Same names in the next generation.** Naming customs differ, and they point in opposite directions, so know the family's custom before reading anything into a name.
+  - Ashkenazi children were named after dead relatives. A child named after a living person is unusual among Ashkenazim, and suggests that person had already died.
+  - Sephardi and most Mizrahi families, from North Africa and the Middle East, named children after *living* grandparents. The usual order was the first son after the father's father, the first daughter after the father's mother, then the mother's parents. So a grandchild's name says nothing about whether the grandparent had died. The eldest son's name usually gives his paternal grandfather's name, which is a Lead for the next generation up, not proof.
+
+  When you use a name as a clue, write which custom you are applying and what it implies, for example: "named after his living grandfather, as was the Moroccan custom; this says nothing about when the grandfather died".
+
+  Under both customs, cousins often share a full name. Use spouse, age and place to tell them apart.
 - **Married names.** A wife's married surname is often written down as her maiden name. Check whether the "maiden name" equals her husband's surname.
 
 ## 5. Dates and ages
 
 - The Russian Empire, including Lithuania, Latvia, Belarus, Ukraine and Congress Poland, used the Julian calendar until 1918. Add 12 days for dates in the 19th century and 13 days from 1900. Some records give both dates.
-- Hebrew dates: convert them with a reliable converter (hebcal.com), and remember the day starts at sunset. Give both dates in the text when the record gives the Hebrew one.
+- Hebrew dates: convert them with a reliable converter (hebcal.com), and remember the day starts at sunset. Give both dates in the text when the record gives the Hebrew one. Ketubot and rabbinical-court records usually give only the Hebrew date.
+- Ottoman lands (Turkey, the Levant, and Iraq until the First World War) used two other calendars. The Hijri (Islamic) calendar is lunar. The Rumi (Ottoman civil) calendar was adopted in 1840: it had Julian months with the year starting in March, and years counted from the Hijra, 584 years behind the Gregorian. Its days were aligned with the Gregorian calendar in February 1917. Convert both with the Turkish Historical Society's converter (ttk.gov.tr/tarih-cevirme-kilavuzu).
 - Ages in censuses, death records and on headstones are often estimates; a range of one to three years is normal. Emigration papers sometimes changed ages on purpose, to fit a visa or certificate category.
 - When documents disagree on a birth year (1910 against 1911, say), keep both, cite each, and prefer the earliest record made closest to the birth.
 

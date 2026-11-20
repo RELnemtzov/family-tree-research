@@ -1,5 +1,17 @@
 # Changes
 
+## 21.11.2026
+Families from North Africa and the Middle East, after a reader pointed out that the skill assumed Eastern European roots.
+- The first questions ask where each line lived before anything else, and ask for names in the languages the family actually used (French or Arabic as well as Yiddish or Russian).
+- New sources section, "North Africa and the Middle East, and France" (`references/sources.md`, section 7): Algeria (the Crémieux decree, ANOM's online civil registers, the SCEC in Nantes, Mémoire des hommes), Tunisia (Grana and Twansa, Livorno), Morocco (why state registers are thin, SephardicGen's Moroccan databases, yahasra.org burials, the CAHJP's community records), Libya, Egypt, Iraq (the Iraqi Jewish Archive, the Babylonian Jewry Heritage Center), Syria, Yemen, Iran, the Ottoman lands, and France. Also SephardicGen, the CAHJP, the AIU and Geneanet; the free Israel immigration lists 1919-1974 and the Central Zionist Archives' immigration records, which help every family that arrived after 1919.
+- Names: French civil forms of Hebrew names (Aimé for Hayim, Messody or Fortunée for Mas'uda, Mardochée for Mordechai), French spellings of Hebrew and Arabic names, and Sephardi surnames.
+- Naming customs: Sephardi and most Mizrahi families named children after *living* grandparents, so a grandchild's name is no sign of a death. The old text gave only the Ashkenazi rule, which pointed the other way.
+- Dates: Hijri and Rumi (Ottoman) calendars, with a converter.
+- When a branch stops: where registers start in North Africa and the Middle East.
+- Citizenship: Spain's and Portugal's routes for descendants of Sephardic Jews are closed to new applications (Spain since 2019, Portugal since 19 May 2026).
+- Archive requests: name forms for each region; French archives are written to in French.
+- Tested before release: the same seven test families (Moroccan, Algerian, Iraqi, Tunisian-Polish, unknown origin, a Sephardi citizenship question, and a Lithuanian family to catch regressions), run with the old and new versions on two models and graded blind.
+
 ## 16.11.2026
 - Research now goes in rounds. Each round starts with `build_tree.py --plan`, which lists the weak links that hold back the most people and the frontier of ancestors whose parents are unknown; the round names the record that would settle each target, searches every source likely to hold it, and plans again.
 - Climbing: each ancestor who reaches Strong or Confirmed becomes a new starting point. Leads get one confirming round before anything is built on them; branches stop when records run out, the evidence drops to Lead, or two rounds bring nothing new while every likely source has been searched or listed as blocked or to request.
@@ -18,7 +30,7 @@
 ## 28.10.2026
 - New sources: IGRA's All Israel Database; kibbutz and moshav archives; Tel Aviv burial society; JDC Archives names index; Genealogy Indexer; Yad Vashem deportations database.
 - Germany expanded: address books, residence registers, restitution and currency-office files (Arcinsys, Archivportal-D), Mapping the Lives, Compact Memory, the 1938 Polenaktion. Austria: IKG Wien and Lehmann's address books.
-- How to write archive requests (`references/sources.md`, section 9).
+- How to write archive requests (`references/sources.md`, now section 10).
 - "Blocked" is no longer counted as "not found": blocked searches go on the user's list to run by hand.
 - A log of every source tried; reports list relevant sources not yet tried.
 - New common questions: citizenship by descent, and "which sources did we use?".
