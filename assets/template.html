@@ -203,14 +203,14 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   var STATUS = { ok: "Confirmed", strong: "Strong", lead: "Lead" };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function srcUrl(k) { return /^https?:\/\//.test(k) ? k : (SRC[k] ? SRC[k].url : "#missing-" + k); }
+  function srcUrl(k) { return /^https?:\/\//.test(k) ? k : (SRC[k] ? SRC[k].file || SRC[k].url : "#missing-" + k); }
   // [statement](KEY or url) -> link to the record; <<KEY,KEY>> -> "(also: ...)"; {family} -> family-testimony chip
   function cited(s) {
     return esc(s)
       .replace(/&lt;&lt;([A-Za-z0-9_,]+)&gt;&gt;/g, function (m, keys) {
         return '<span class="also">(also: ' + keys.split(",").map(function (k) { return '<a href="' + esc(srcUrl(k)) + '" target="_blank" rel="noopener">' + esc(SRC[k] ? SRC[k].title : k) + '</a>'; }).join(" · ") + ')</span>';
       })
-      .replace(/\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)\)/g, function (m, txt, k) { return '<a class="cite" href="' + esc(srcUrl(k.replace(/&amp;/g, "&"))) + '" target="_blank" rel="noopener">' + txt + '</a>'; })
+      .replace(/\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)\)/g, function (m, txt, k) { var key = k.replace(/&amp;/g, "&"), on = SRC[key] && SRC[key].file && SRC[key].url; return '<a class="cite" href="' + esc(srcUrl(key)) + '"' + (on ? ' title="' + esc(SRC[key].title + ' (saved copy; online: ' + SRC[key].url + ')') + '"' : '') + ' target="_blank" rel="noopener">' + txt + '</a>'; })
       .replace(/\{family\}([.,;:!?)]*)/g, '<span class="nowrap"><span class="fam">per family</span>$1</span>')
       .replace(/\n/g, "<br>")
       .replace(/[֐-׿؀-ۿ](?:[֐-׿؀-ۿ\s'׳״.,:;()\-–0-9]|&quot;)*[֐-׿؀-ۿ'׳״0-9)]|[֐-׿؀-ۿ]/g, "<bdi>$&</bdi>");
@@ -424,7 +424,7 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
     rec += '<section><h2>Sources</h2><p class="section-note">Every record cited on this page.</p>' + Object.keys(groups).sort().map(function (kind) {
       return '<div class="src-group">' + esc(kind) + '</div><ul class="sources">' + groups[kind].map(function (k) {
         var s = SRC[k];
-        return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' + (s.access ? ' <span class="used">· ' + esc(s.access) + '</span>' : '') + '</li>';
+        return '<li><a href="' + esc(s.file || s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' + (s.file && s.url ? ' <span class="used">· saved copy; <a href="' + esc(s.url) + '" target="_blank" rel="noopener">online original</a></span>' : '') + (s.access ? ' <span class="used">· ' + esc(s.access) + '</span>' : '') + '</li>';
       }).join("") + '</ul>';
     }).join("") + '</section>';
   }
