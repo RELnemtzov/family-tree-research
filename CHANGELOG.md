@@ -1,7 +1,7 @@
 # Changes
 
 ## 28.11.2026
-- Saved evidence: a source can have `"file": "evidence/<name>"` next to `url`. Citation links then open the saved copy, and hovering shows the online original; the Sources list links the title to the saved copy and adds "saved copy; online original". `build_tree.py` fails the build if the file is missing (`references/tree-json.md`, "Sources").
+- Saved evidence: a source can have `"file": "evidence/<name>"` next to `url`. Citation links then open the saved copy, and hovering shows the online original; the Sources list links the title to the saved copy and adds "saved copy; online original". Citations that open a saved copy show a page icon instead of the arrow, explained in the page key. `build_tree.py` fails the build if the file is missing (`references/tree-json.md`, "Sources").
 - Records are saved by default: every cited record is saved in `evidence/` as it is read, without asking, and its source gets a `file`. Subagents return the saved path in `file` (`references/agents.md`).
 
 ## 21.11.2026
