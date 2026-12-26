@@ -45,8 +45,9 @@ Write the reason into `stopped_because`.
 - CAPTCHA or bot check: don't try to solve it. Leave the tab open, append it to <research folder>/NEEDS_TICK.txt,
   and move on to another source.
 - Living people: archival and published records only; no current addresses, phone numbers or ID numbers.
-- Save a copy of each record you cite in <research folder>/evidence/ (the image at full resolution, otherwise a PDF
-  or screenshot of the page), without asking, and give its path in `file`.
+- <Only if the user keeps copies:> save a copy of each record you cite in <research folder>/evidence/ (the image at full
+  resolution, otherwise a PDF or screenshot of the page), unless the site's terms forbid it or the record is about someone
+  who may be alive, and give its path in `file`.
 - Don't guess. Quote the record's exact words. A same-named person is a lead until the age, place and family fit.
 - Give exact locators (image, page or entry number), the layer you read (image, index or catalogue) and the person's role in
   each record. For negative searches, give the pages, images or years actually examined. See <skill>/references/recording-evidence.md.
@@ -73,7 +74,7 @@ Write <research folder>/agents/<branch>/results.json in the format below, then r
       "source_title": "Town X Jewish marriages 1921, no. 14 (image)",
       "kind": "register | government file | burial | headstone | newspaper | testimony | book | compiled tree",
       "image_seen": true,
-      "file": "evidence/<site>-<record>-<year>_<Name>_<Place>.jpg (saved copy, or null and why)",
+      "file": "evidence/<site>-<record>-<year>_<Name>_<Place>.jpg, or null when no copy is kept",
       "confidence": "certain | probable | possible",
       "why": "Ages and town match the 1897 census household"
     }

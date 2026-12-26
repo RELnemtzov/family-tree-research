@@ -35,7 +35,7 @@ Ask these in one message, and say that "don't know" is a fine answer:
 4. Documents at home: certificates, ID cards that list parents' names, ketubot, passports, school certificates and CVs, letters, photos of headstones.
 5. Whether a relative researched the family before. Their emails, PDFs, a website (even a dead one), a GEDCOM file or a MyHeritage or Geni tree can save weeks.
 6. Which genealogy sites they have accounts on, or are willing to open free accounts on: FamilySearch, JewishGen, MyHeritage, Geni, Ancestry, and Geneanet for families from France or French North Africa.
-7. Who will see the page. Living relatives' names are fine; their details are not.
+7. Who will see the page. Living relatives' names are fine; their details are not. And whether to keep a copy of each record you cite in their research folder, in case sites change; the copies stay on their computer.
 8. Any goal beyond curiosity, such as proving descent for a citizenship application. This changes which records matter most: original archive certificates beat everything else.
 
 If the user has already given most of this, don't ask again: start. Ask whatever is still missing in your version 1 report, and keep a list of the open items in `research-log.md`.
@@ -50,7 +50,7 @@ research-log.md      running notes: findings, conflicts, searched-not-found, ide
 versions/vN.html     every published version, plus tree-vN.json
 agents/<branch>/     each subagent's brief.md and results.json
 docs/                documents the family shares, and text you extract from them
-evidence/            a saved copy of every record cited, named <site>-<record>-<year>_<Name>_<Place>.<ext>
+evidence/            saved copies of cited records, if the user wants them: <site>-<record>-<year>_<Name>_<Place>.<ext>
 NEEDS_TICK.txt       one line per item waiting for the user: time, tab id, URL, what is needed
 ```
 
@@ -141,7 +141,7 @@ For each finding, before it goes on the page:
 
 - Open the record (the image if there is one) and read it yourself. Note the exact words, the date, the place, and who else is named.
 - Reopen the citation as a reader would: check that it lands on the record itself, and that the record supports this particular claim for this person's role in it. Put the exact locator (image, page, entry) in the source's `title`. For a record that carries a key or contested link (a proof chain, a conflict, a request for official proof), also keep a source note; see `references/recording-evidence.md`.
-- Save a copy of every record you cite in `evidence/` as you read it, without asking: the image at full resolution where the site offers it, otherwise a PDF or screenshot of the page. Set the source's `file` to it (`references/tree-json.md`, "Sources"). Links break and sites change; the saved copy keeps the proof. Where a site's terms forbid saving, keep the `url` only and say so in `research-log.md`. Never save identity documents of people who may be alive.
+- If the user wants copies kept (kick-off question 7), save each record you cite in `evidence/` as you read it: the image at full resolution where the site offers it, otherwise a PDF or screenshot of the page. Set the source's `file` to it (`references/tree-json.md`, "Sources"). The copies stay in the research folder; the published page still links the online records. Don't copy a record whose site's terms forbid it (keep the `url` and say so in `research-log.md`), identity documents, or records about people who may be alive.
 - Check that it fits: age, place, spouse, other children. One mismatch is a reason to keep it as a Lead and say why.
 - Grade the person: Confirmed, Strong or Lead. Grade the line to their parents too: set `"link": "uncertain"` on the child when that link is not proven, and the chart draws it dashed.
 - Grade each person on their own records, and let `build_tree.py` apply the weakest-link rule. A rabbi written about in newspapers and books keeps his own grade, Confirmed, in `tree.json`; if his only link to the user runs through a granddaughter graded Strong, the page shows him as Strong and says why. Don't lower his `status` by hand, or he won't rise when a record confirms her.
@@ -180,7 +180,7 @@ cp family-tree.html versions/vN.html; cp tree.json versions/tree-vN.json   # N =
 
 Fix every ERROR from `build_tree.py`. Read its `held` lines: each names a weak link and the people it holds back at a lower grade. Those links are the next round's first targets; never raise one without a record. Read the warnings: uncited people and possible private data matter. `check_page.mjs` writes three screenshots (the tree, the Records tab, and phone width); look at all three.
 
-Then publish. With the Artifact tool, publish `family-tree.html` and keep republishing the same file path, which keeps the same private URL. Without it, give the user the HTML file. Add a line to `versions` in `tree.json` for each release, so the Changes section tells readers what is new.
+Then publish. With the Artifact tool, publish `family-tree.html` and keep republishing the same file path, which keeps the same private URL. Without it, give the user the HTML file. Add a line to `versions` in `tree.json` for each release, so the Changes section tells readers what is new. If the user wants a copy that includes the saved records, build it separately with `--link-copies` and zip it with the `evidence/` folder; never publish that copy, since the saved records are for the family.
 
 The page lays itself out from the father and mother links, so you never position boxes by hand. To change the page, change `tree.json` and rebuild; never edit the built HTML. The chart shows direct ancestors. Brothers and sisters appear behind the "+" on each box, and spouses who are not ancestors belong in the text.
 

@@ -61,7 +61,7 @@ Only ancestors of `root` are drawn. When relatives married each other (cousins, 
             "kind": "Civil and religious registers", "access": "free account"}
 ```
 
-Add `"file": "evidence/<name>"` when a copy of the record is saved in the research folder. The link then opens the saved copy, and the Sources section still cites `url` as the online original. The path is relative to `tree.json`, and the build fails if the file is missing, so publish or zip the `evidence/` folder with the page. A record that is not online can have `file` without `url`.
+Add `"file": "evidence/<name>"` when the user keeps copies and this record is saved in the research folder. The path is relative to `tree.json`, and the build fails if the file is missing. Citations still open `url`; the page names the saved files only when built with `--link-copies`, for a zip that includes the `evidence/` folder. A record that is not online can have `file` without `url`: the page then cites it as plain text, "not online; a copy is kept with the research".
 
 Keys use letters, digits and `_`. `kind` groups the Sources section; good groups are:
 

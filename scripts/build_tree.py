@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the family-tree page from tree.json, and check the data before it is published.
 
-usage: python3 build_tree.py tree.json out.html [--template path/to/template.html] [--plan]
+usage: python3 build_tree.py tree.json out.html [--template path/to/template.html] [--plan] [--link-copies]
 
 Errors (the page is not written): missing parents, broken source keys, bad status values,
 someone who is their own ancestor. Warnings (the page is written): uncited text,
@@ -12,6 +12,10 @@ Grades: nobody is shown above the weakest link between them and the starting per
 person whose own grade is higher is shown at the lower grade, with a line in their text that
 names the link holding them back. tree.json keeps their own grade, so they rise with that
 link once it is confirmed.
+
+--link-copies also links each source's saved copy (`file`), for a page that travels with its
+evidence/ folder, such as a zip for the family. Without it, citations open the online record,
+and the page doesn't name the saved files.
 
 --plan also prints the next round's targets: the weak links that hold back the most people,
 then the frontier (ancestors whose parents are still unknown), marked "climb" or "confirm".
@@ -191,6 +195,7 @@ def main():
     ap.add_argument('tree'); ap.add_argument('out')
     ap.add_argument('--template', default=str(HERE.parent / 'assets' / 'template.html'))
     ap.add_argument('--plan', action='store_true', help="also print the next round's targets")
+    ap.add_argument('--link-copies', action='store_true', help='also link saved copies (file), for a page shipped with evidence/')
     a = ap.parse_args()
     t = json.loads(Path(a.tree).read_text(encoding='utf-8'))
     errors, warns = [], []
@@ -204,7 +209,10 @@ def main():
         if not re.fullmatch(r'[A-Za-z0-9_]+', k): errors.append('source key "%s": use letters, digits and _ only' % k)
         if not (s.get('url', '').startswith('http') or s.get('file')): errors.append('source %s has no http(s) url or local file' % k)
         if not s.get('title'): errors.append('source %s has no title' % k)
-        if s.get('file') and not (Path(a.tree).parent / s['file']).is_file(): errors.append('source %s: file %s not found' % (k, s['file']))
+        f = s.get('file')
+        if f and (Path(f).is_absolute() or '..' in Path(f).parts or '\\' in f):
+            errors.append('source %s: file %s must be a path inside the research folder, such as evidence/name.jpg' % (k, f))
+        elif f and not (Path(a.tree).parent / f).is_file(): errors.append('source %s: file %s not found' % (k, f))
         if s.get('url'): s['url'] = norm_url(s['url'])
 
     # ancestry: every parent exists, nobody is their own ancestor, everybody connects to the root
@@ -282,6 +290,10 @@ def main():
     if errors: sys.exit(1)
 
     html = Path(a.template).read_text(encoding='utf-8')
+    if a.link_copies:
+        t['link_copies'] = True
+    else:
+        for s in SRC.values(): s.pop('file', None)
     data = json.dumps(t, ensure_ascii=False, indent=1).replace('</', '<\\/')
     html = html.replace('/*TREE_DATA*/', 'var TREE = ' + data + ';', 1)
     html = html.replace('{{TITLE}}', t['title'].replace('&', '&amp;').replace('<', '&lt;'), 1)

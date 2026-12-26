@@ -1,6 +1,7 @@
 # Changes
 
 ## 26.12.2026
+- Saved records, if the user wants them: the kick-off asks whether to keep a copy of each cited record in the research folder. A source can then have `"file": "evidence/<name>"`, and the build fails if the file is missing. Citations keep opening the online record; `build_tree.py --link-copies` builds a copy that also links the saved files, for a zip with the `evidence/` folder. Records whose site terms forbid copying, identity documents and records about people who may be alive are not copied. Based on RELnemtzov's #2.
 - Relatives who married each other (pedigree collapse): a person reached through two lines of the family keeps one ID and is drawn on each line, instead of failing the build. Selecting any copy shows the same person and lights up every copy; the details say why. Each person's grade follows their best-proven line, so a weak link on one line no longer lowers someone another line proves. Someone who is their own ancestor still fails the build, and a chart that would need over 3,000 boxes is refused. `make_share.py` uses each ancestor's nearest generation, so nobody closer than a great-grandparent is shared. `assets/test-cousin-marriage.json` is a fictional test tree. Reported by tomervipol (#4); the design follows moraneden's #6.
 
 ## 17.12.2026
@@ -11,8 +12,6 @@
 ## 28.11.2026
 - Second-script names in the tree: a person's `alt` name (the Hebrew name on an English page, for example) is now drawn under their name in the tree box, not only in the details. Boxes grow one row only in trees that use `alt`.
 - Extended view: a button on the tree also draws each ancestor's brothers and sisters as boxes beside them (on the left for men, on the right for everyone else), dashed when `possible`. Selecting one shows their details. The choice is remembered in the browser (`family-tree-extended` in localStorage), and `#extended` in the page address turns it on. The button is hidden when no one has siblings. `check_page.mjs` also checks that no boxes overlap in this view.
-- Saved evidence: a source can have `"file": "evidence/<name>"` next to `url`. Citation links then open the saved copy, and hovering shows the online original; the Sources list links the title to the saved copy and adds "saved copy; online original". Citations that open a saved copy show a page icon instead of the arrow, explained in the page key. `build_tree.py` fails the build if the file is missing (`references/tree-json.md`, "Sources").
-- Records are saved by default: every cited record is saved in `evidence/` as it is read, without asking, and its source gets a `file`. Subagents return the saved path in `file` (`references/agents.md`).
 
 ## 21.11.2026
 Families from North Africa and the Middle East, after a reader pointed out that the skill assumed Eastern European roots.
