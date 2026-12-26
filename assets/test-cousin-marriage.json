@@ -1,0 +1,23 @@
+{
+ "title": "Fictional cousin marriage (test tree)",
+ "subtitle": "Fictional example · for checking the page",
+ "intro": "A made-up family for testing: Avi and Rina are first cousins, so Yosef and Lea are reached through two lines, and Hirsh through three, at two depths.",
+ "root": "noa",
+ "people": {
+  "noa": {"name": "Noa Example", "living": true, "years": "1990", "text": "Fictional starting person.", "father": "avi", "mother": "rina"},
+  "avi": {"name": "Avi Example", "living": true, "years": "1958", "text": "Fictional.", "father": "david"},
+  "rina": {"name": "Rina Example", "living": true, "years": "1960", "text": "Fictional.", "father": "moshe", "mother": "sara"},
+  "david": {"name": "David Example", "status": "strong", "years": "1922–1990", "text": "[Fictional census entry](REC). His link to Yosef and Lea rests on two sources that agree.", "father": "yosef", "mother": "lea"},
+  "moshe": {"name": "Moshe Example", "status": "ok", "years": "1925–1995", "text": "[Fictional birth register naming Yosef and Lea](REC).", "father": "yosef", "mother": "lea"},
+  "sara": {"name": "Sara Other", "status": "ok", "years": "1935–2010", "text": "[Fictional marriage register](REC).", "father": "baruch"},
+  "yosef": {"name": "Yosef Example", "status": "ok", "years": "c.1890–1950", "text": "[Fictional headstone](REC).", "father": "shlomo"},
+  "lea": {"name": "Lea Example", "status": "ok", "years": "c.1895–1960", "text": "[Fictional headstone](REC).", "father": "hirsh"},
+  "baruch": {"name": "Baruch Other", "status": "ok", "years": "c.1905–1970", "text": "[Fictional register](REC).", "father": "chaim"},
+  "chaim": {"name": "Chaim Other", "status": "lead", "years": "c.1875", "text": "Named in a compiled tree {family}.", "father": "hirsh"},
+  "shlomo": {"name": "Shlomo Example", "status": "ok", "years": "c.1860", "text": "[Fictional register](REC)."},
+  "hirsh": {"name": "Hirsh Example", "status": "ok", "years": "c.1850–1910", "text": "[Fictional register](REC)."}
+ },
+ "sources": {
+  "REC": {"title": "Fictional record", "url": "https://example.org/record", "kind": "Civil and religious registers"}
+ }
+}

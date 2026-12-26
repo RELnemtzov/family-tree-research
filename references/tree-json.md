@@ -52,7 +52,7 @@
 
 ## Who is drawn
 
-Only ancestors of `root` are drawn. A person who appears twice through cousin marriage is an error: keep one placement, and explain the other in `text`. Spouses who are not ancestors (second wives, for example) belong in `text` or `siblings_note`.
+Only ancestors of `root` are drawn. When relatives married each other (cousins, say), a person is reached through two lines: keep one entry with one ID, and give both children that ID as their parent. The chart draws the person on each line, selecting any copy shows the same person, and the details say why they appear more than once. Each person's grade follows their best-proven line. Someone who is their own ancestor is an error. Spouses who are not ancestors (second wives, for example) belong in `text` or `siblings_note`.
 
 ## Sources
 

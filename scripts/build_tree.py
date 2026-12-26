@@ -4,7 +4,7 @@
 usage: python3 build_tree.py tree.json out.html [--template path/to/template.html] [--plan]
 
 Errors (the page is not written): missing parents, broken source keys, bad status values,
-people who appear twice in the ancestry. Warnings (the page is written): uncited text,
+someone who is their own ancestor. Warnings (the page is written): uncited text,
 unused sources, things that look like private data, names too long for a box, deceased
 people with no status.
 
@@ -17,6 +17,7 @@ link once it is confirmed.
 then the frontier (ancestors whose parents are still unknown), marked "climb" or "confirm".
 """
 import argparse, json, re, sys
+from collections import deque
 from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit
 
@@ -68,6 +69,56 @@ def own_grade(p, pid, root):
     return p['status'] if p.get('status') in RANK else 'lead'
 
 
+MAX_BOXES = 3000
+
+
+def ancestry(P, root, errors):
+    """Every ancestor of root at their nearest generation, and the size of the chart.
+
+    A person reached through two lines of the family (relatives who married each other, often
+    called pedigree collapse) keeps one ID and is drawn once on each line. Someone who is their
+    own ancestor is an error. Returns (gens, lines, deepest, boxes): {pid: nearest generation},
+    {pid: number of lines reaching them}, the deepest generation on any line, and the number of
+    boxes the chart draws; None when the ancestry has a loop.
+    """
+    def parents(pid):
+        return [P[pid][r] for r in ('father', 'mother') if P[pid].get(r) in P]
+    gens, queue = {root: 1}, deque([root])
+    while queue:
+        pid = queue.popleft()
+        for r in ('father', 'mother'):
+            q = P[pid].get(r)
+            if not q: continue
+            if q not in P: errors.append('%s.%s = "%s", who is not in people' % (pid, r, q)); continue
+            if q not in gens:
+                gens[q] = gens[pid] + 1
+                queue.append(q)
+    # a loop: depth first, with the current line of descent kept in `line`
+    state, post, line, stack = {root: 1}, [], [root], [(root, iter(parents(root)))]
+    while stack:
+        pid, it = stack[-1]
+        q = next(it, None)
+        if q is None:
+            state[pid] = 2; post.append(pid); stack.pop(); line.pop()
+        elif state.get(q) == 1:
+            loop = line[line.index(q):] + [q]
+            errors.append('%s is their own ancestor: %s' % (q, ' -> '.join(loop)))
+            return None
+        elif q not in state:
+            state[q] = 1; line.append(q); stack.append((q, iter(parents(q))))
+    boxes, depth = {}, {}
+    for pid in post:  # parents come before their children
+        ps = parents(pid)
+        boxes[pid] = 1 + sum(boxes[q] for q in ps)
+        depth[pid] = 1 + max([depth[q] for q in ps] or [0])
+    lines = {pid: 0 for pid in post}
+    lines[root] = 1
+    for pid in reversed(post):  # children come before their parents
+        for q in parents(pid):
+            lines[q] += lines[pid]
+    return gens, lines, depth[root], boxes[root]
+
+
 def grade_caps(P, root):
     """For each ancestor of root: the highest grade their place in the tree allows, and why.
 
@@ -75,12 +126,14 @@ def grade_caps(P, root):
     reached through everyone between them and the starting person. So nobody can be above the
     weakest person on that path, and a link marked "uncertain" holds everyone above it at
     Strong. The starting person and living people are not graded and don't lower the cap.
+    Someone reached through two lines takes the better line: a weak link on one line doesn't
+    lower a person whom another line reaches through proven links.
     Returns {pid: (cap, holder, reason)}; holder is None when nothing below holds them back.
     """
     caps, stack = {}, [(root, 'ok', None, '')]
     while stack:
         pid, cap, by, why = stack.pop()
-        if pid in caps or pid not in P:
+        if pid not in P or (pid in caps and RANK[caps[pid][0]] >= RANK[cap]):
             continue
         caps[pid] = (cap, by, why)
         p, up = P[pid], (cap, by, why)
@@ -153,20 +206,15 @@ def main():
         if not s.get('title'): errors.append('source %s has no title' % k)
         s['url'] = norm_url(s.get('url', ''))
 
-    # ancestry: every parent exists, nobody appears twice, everybody connects to the root
-    seen, stack, twice = {}, [(t['root'], 1)], set()
-    while stack:
-        pid, g = stack.pop()
-        if pid in seen: twice.add(pid); continue
-        seen[pid] = g
-        for r in ('father', 'mother'):
-            q = P[pid].get(r)
-            if not q: continue
-            if q not in P: errors.append('%s.%s = "%s", who is not in people' % (pid, r, q)); continue
-            stack.append((q, g + 1))
-    for pid in sorted(twice):
-        errors.append('%s appears more than once in the ancestry (pedigree collapse). Keep one placement and explain the other in text.' % pid)
-    for pid in P:
+    # ancestry: every parent exists, nobody is their own ancestor, everybody connects to the root
+    tree = ancestry(P, t['root'], errors)
+    seen, lines, deepest, boxes = tree or ({t['root']: 1}, {}, 1, 1)
+    if boxes > MAX_BOXES:
+        errors.append('the chart would need %d boxes, because family lines meet again many times; '
+                      'start the tree from a later generation' % boxes)
+    notes = ['%s is reached through %d lines of the family, so the chart shows them %d times' % (pid, n, n)
+             for pid, n in sorted(lines.items()) if n > 1]
+    for pid in P if tree else []:
         if pid not in seen: warns.append('%s is not an ancestor of the root, so it is not drawn' % pid)
 
     used = set()
@@ -203,7 +251,7 @@ def main():
         for s in p.get('siblings', []): s['text'] = fix_links(s.get('text', ''))
 
     # grades: nobody is shown above the weakest link between them and the starting person
-    caps = grade_caps(P, t['root']) if not twice else {}
+    caps = grade_caps(P, t['root']) if tree else {}
     own = {pid: own_grade(P[pid], pid, t['root']) for pid in caps}
     held = {}
     for pid in sorted(caps, key=lambda q: (seen.get(q, 0), q)):
@@ -221,12 +269,13 @@ def main():
 
     for e in errors: print('ERROR', e)
     for w in warns: print('warn ', w)
+    for n in notes: print('note ', n)
     for by, ids in held.items():
         cap, _, why = caps[ids[0]]
         print('held  %s (%s) holds back %d %s, shown at %s: %s' % (by, why, len(ids), 'person' if len(ids) == 1 else 'people',
                                                                GRADE[cap], ', '.join(ids)))
-    if a.plan and twice:
-        print('\nPLAN: skipped; first fix the people who appear twice in the ancestry')
+    if a.plan and not tree:
+        print('\nPLAN: skipped; first fix the loop in the ancestry')
     if a.plan and caps:
         plan(P, t['root'], seen, caps, own, held)
     if errors: sys.exit(1)
@@ -238,8 +287,9 @@ def main():
     Path(a.out).write_text(html, encoding='utf-8')
     st = {k: sum(1 for p in P.values() if p.get('status') == k) for k in ('ok', 'strong', 'lead')}
     links = sum(len(LINK.findall(s)) for _, s in texts(t))
-    print('wrote %s: %d people, %d generations, %d confirmed / %d strong / %d lead, %d citations, %d sources'
-          % (a.out, len(seen), max(seen.values()), st['ok'], st['strong'], st['lead'], links, len(SRC)))
+    print('wrote %s: %d people%s, %d generations, %d confirmed / %d strong / %d lead, %d citations, %d sources'
+          % (a.out, len(seen), ' (%d boxes)' % boxes if boxes > len(seen) else '', deepest,
+             st['ok'], st['strong'], st['lead'], links, len(SRC)))
 
 
 if __name__ == '__main__':

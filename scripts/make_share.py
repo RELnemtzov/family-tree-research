@@ -17,6 +17,7 @@ said yes. The service emails EMAIL a confirmation link, and nothing is matched u
 Python standard library only.
 """
 import argparse, datetime, json, re, sys, urllib.error, urllib.request
+from collections import deque
 from pathlib import Path
 
 SERVICE = 'https://ancestors.stararrow.ai'
@@ -30,15 +31,17 @@ EMAIL = re.compile(r'^[^\s@<>()\[\]\\,;:"]+@[^\s@]+\.[A-Za-z]{2,}$')
 
 def generations(tree):
     """Generation of every ancestor of the root: root 1, parents 2, and so on (as build_tree.py counts)."""
-    people, gen, stack = tree.get('people', {}), {}, [(tree.get('root'), 1)]
-    while stack:
-        pid, g = stack.pop()
+    # Breadth first, so someone reached through two lines gets the nearer generation: the closest
+    # relationship decides whether they may be shared, not the order of the search.
+    people, gen, queue = tree.get('people', {}), {}, deque([(tree.get('root'), 1)])
+    while queue:
+        pid, g = queue.popleft()
         if pid not in people or pid in gen:
             continue
         gen[pid] = g
         for rel in ('father', 'mother'):
             if people[pid].get(rel):
-                stack.append((people[pid][rel], g + 1))
+                queue.append((people[pid][rel], g + 1))
     return gen
 
 

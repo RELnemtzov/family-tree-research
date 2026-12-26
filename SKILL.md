@@ -256,6 +256,7 @@ If you can't make web requests (on claude.ai without network access, for example
 | `references/tree-json.md` | Every field of `tree.json` and its markup. |
 | `assets/template.html` | The page; `build_tree.py` fills it in. |
 | `assets/example-tree.json` | A small fictional tree showing every feature. |
+| `assets/test-cousin-marriage.json` | A fictional tree in which relatives married, for checking the page after changing the template or `build_tree.py`. |
 | `scripts/build_tree.py` | Validate `tree.json` and build the page, showing each person at no more than the weakest link below them. `--plan` lists the next round's targets. |
 | `scripts/check_page.mjs` | Headless-Chrome check and screenshot (Node 22+). |
 | `scripts/check_links.py` | Link check. |

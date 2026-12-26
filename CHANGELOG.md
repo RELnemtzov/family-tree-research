@@ -1,5 +1,8 @@
 # Changes
 
+## 26.12.2026
+- Relatives who married each other (pedigree collapse): a person reached through two lines of the family keeps one ID and is drawn on each line, instead of failing the build. Selecting any copy shows the same person and lights up every copy; the details say why. Each person's grade follows their best-proven line, so a weak link on one line no longer lowers someone another line proves. Someone who is their own ancestor still fails the build, and a chart that would need over 3,000 boxes is refused. `make_share.py` uses each ancestor's nearest generation, so nobody closer than a great-grandparent is shared. `assets/test-cousin-marriage.json` is a fictional test tree. Reported by tomervipol (#4); the design follows moraneden's #6.
+
 ## 17.12.2026
 
 - Added source guides for Italy and the Czech lands, including Antenati, CDEC, Jewish registers, regional and military archives, and newspaper search limits.

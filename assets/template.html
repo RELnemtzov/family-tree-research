@@ -246,10 +246,28 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
       if (q && P[q] && !(q in G)) { G[q] = G[id] + 1; SEX[q] = r[1]; order.push(q); }
     });
   }
-  var MAXG = 1; order.forEach(function (id) { MAXG = Math.max(MAXG, G[id]); });
+  // ---- chart boxes: one for each line of descent ----
+  // Someone reached through two lines (relatives who married each other) keeps one id and gets a box on each line.
+  // B[i] = { id, g, f, m }: the person, the generation on this line, and the boxes of the parents (-1 for none).
+  var B = [], BOXES = {};
+  function place(id, g) {
+    var i = B.length, p = P[id];
+    B.push({ id: id, g: g, f: -1, m: -1 });
+    (BOXES[id] = BOXES[id] || []).push(i);
+    if (p.father && P[p.father]) B[i].f = place(p.father, g + 1);
+    if (p.mother && P[p.mother]) B[i].m = place(p.mother, g + 1);
+    return i;
+  }
+  place(T.root, 1);
+  var MAXG = 1; B.forEach(function (b) { MAXG = Math.max(MAXG, b.g); });
+  function lines(id) { return (BOXES[id] || []).length; }
   function rel(id) {
     if (P[id].rel) return P[id].rel;
-    var g = G[id], s = SEX[id];
+    var gs = [];
+    (BOXES[id] || [0]).forEach(function (i) { var g = BOXES[id] ? B[i].g : G[id]; if (gs.indexOf(g) < 0) gs.push(g); });
+    return gs.sort(function (a, b) { return a - b; }).map(function (g, n) { var r = relAt(g, SEX[id]); return n ? r.charAt(0).toLowerCase() + r.slice(1) : r; }).join(" and ");
+  }
+  function relAt(g, s) {
     if (g === 1) return T.root_label || "Starting person";
     var base = g === 2 ? (s === "f" ? "Mother" : "Father") : (s === "f" ? "grandmother" : "grandfather");
     if (g === 2) return base;
@@ -267,33 +285,34 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   // In the Extended view each person also carries a row of brothers and sisters beside their box:
   // on the left for men (away from the wife), on the right for everyone else.
   var EXT = false, SW = 122, SH = 50, SG = 10;
-  function sibsOf(id) { var p = P[id]; return EXT && !p.living && p.siblings ? p.siblings : []; }
-  function sideOf(id) { return SEX[id] === "m" ? -1 : 1; }
-  function spanOf(id) { var n = sibsOf(id).length; return n ? n * (SW + SG) : 0; }
-  function edges(id) { var s = spanOf(id); return sideOf(id) < 0 ? [-W / 2 - s, W / 2] : [-W / 2, W / 2 + s]; }
-  function lay(id) {
-    var p = P[id], f = p.father && P[p.father] && G[p.father] === G[id] + 1 ? p.father : null, m = p.mother && P[p.mother] && G[p.mother] === G[id] + 1 ? p.mother : null;
+  // Layout works on boxes (indexes into B). Siblings are drawn beside a person's first box only.
+  function sibsOf(i) { var p = P[B[i].id]; return EXT && !p.living && p.siblings && BOXES[B[i].id][0] === i ? p.siblings : []; }
+  function sideOf(i) { return SEX[B[i].id] === "m" ? -1 : 1; }
+  function spanOf(i) { var n = sibsOf(i).length; return n ? n * (SW + SG) : 0; }
+  function edges(i) { var s = spanOf(i); return sideOf(i) < 0 ? [-W / 2 - s, W / 2] : [-W / 2, W / 2 + s]; }
+  function lay(i) {
+    var g = B[i].g, f = B[i].f >= 0 ? B[i].f : null, m = B[i].m >= 0 ? B[i].m : null;
     var out = { pos: {}, ext: {} };
-    if (!f && !m) { out.pos[id] = 0; out.ext[G[id]] = edges(id); return out; }
-    if (!f || !m) { out = lay(f || m); out.pos[id] = 0; out.ext[G[id]] = edges(id); return out; }
-    var A = lay(f), B = lay(m), s = W + GAP;
-    Object.keys(A.ext).forEach(function (r) { if (B.ext[r]) s = Math.max(s, A.ext[r][1] - B.ext[r][0] + GAP); });
+    if (f === null && m === null) { out.pos[i] = 0; out.ext[g] = edges(i); return out; }
+    if (f === null || m === null) { out = lay(f !== null ? f : m); out.pos[i] = 0; out.ext[g] = edges(i); return out; }
+    var A = lay(f), Z = lay(m), s = W + GAP;
+    Object.keys(A.ext).forEach(function (r) { if (Z.ext[r]) s = Math.max(s, A.ext[r][1] - Z.ext[r][0] + GAP); });
     var mid = s / 2;
     Object.keys(A.pos).forEach(function (k) { out.pos[k] = A.pos[k] - mid; });
-    Object.keys(B.pos).forEach(function (k) { out.pos[k] = B.pos[k] + s - mid; });
+    Object.keys(Z.pos).forEach(function (k) { out.pos[k] = Z.pos[k] + s - mid; });
     Object.keys(A.ext).forEach(function (r) { out.ext[r] = [A.ext[r][0] - mid, A.ext[r][1] - mid]; });
-    Object.keys(B.ext).forEach(function (r) {
-      var e = [B.ext[r][0] + s - mid, B.ext[r][1] + s - mid];
+    Object.keys(Z.ext).forEach(function (r) {
+      var e = [Z.ext[r][0] + s - mid, Z.ext[r][1] + s - mid];
       out.ext[r] = out.ext[r] ? [Math.min(out.ext[r][0], e[0]), Math.max(out.ext[r][1], e[1])] : e;
     });
-    out.pos[id] = 0; out.ext[G[id]] = edges(id);
+    out.pos[i] = 0; out.ext[g] = edges(i);
     return out;
   }
   function y(g) { return TOP + (MAXG - g) * ROW; }
 
   // the highlighted line: fathers (default), mothers, or none
   var DIRECT = {}, hl = T.highlight || "paternal";
-  if (hl !== "none") { for (var c = T.root; c && P[c]; c = P[c][hl === "maternal" ? "mother" : "father"]) DIRECT[c] = true; }
+  if (hl !== "none") { for (var c = 0; c >= 0; c = B[c][hl === "maternal" ? "m" : "f"]) DIRECT[c] = true; }
 
   var svg = document.getElementById("tree-svg"), NS = "http://www.w3.org/2000/svg";
   function el(name, attrs, parent) {
@@ -307,9 +326,9 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   function render() {
   closeSibs(false);
   while (svg.firstChild) svg.removeChild(svg.firstChild);
-  X = lay(T.root).pos;
+  X = lay(0).pos;
   var minX = Infinity, maxX = -Infinity, boxes = [];
-  Object.keys(X).forEach(function (k) { var e = edges(k); minX = Math.min(minX, X[k] + e[0]); maxX = Math.max(maxX, X[k] + e[1]); });
+  Object.keys(X).forEach(function (k) { var e = edges(+k); minX = Math.min(minX, X[k] + e[0]); maxX = Math.max(maxX, X[k] + e[1]); });
   VX = minX - GUTTER; VW = (maxX - minX) + GUTTER + 24; VH = TOP + MAXG * ROW;
   svg.setAttribute("viewBox", VX + " 0 " + VW + " " + VH);
   svg.style.width = Math.round(VW * 0.8) + "px";
@@ -318,24 +337,24 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
     el("text", { x: VX + 12, y: y(g) + H / 2 - 6, "class": "gen-txt" }).textContent = genLabel(g);
   }
   // edges and marriage lines (under the boxes)
-  Object.keys(X).forEach(function (id) {
-    var p = P[id], f = p.father && X[p.father] !== undefined ? p.father : null, m = p.mother && X[p.mother] !== undefined ? p.mother : null;
-    if (!f && !m) return;
-    var unsure = p.link === "uncertain";
-    var py = (f && m) ? y(G[id] + 1) + H / 2 : y(G[id] + 1) + H;
-    var direct = DIRECT[id] && ((f && DIRECT[f]) || (m && DIRECT[m]));
-    el("path", { d: "M" + X[id] + " " + py + " V" + y(G[id]), "class": "edge" + (unsure ? " uncertain" : direct ? " direct" : "") });
-    if (f && m) el("line", { x1: X[f] + W / 2, x2: X[m] - W / 2, y1: py, y2: py, "class": "marriage" });
+  Object.keys(X).forEach(function (k) {
+    var i = +k, b = B[i], f = b.f >= 0 ? b.f : null, m = b.m >= 0 ? b.m : null;
+    if (f === null && m === null) return;
+    var unsure = P[b.id].link === "uncertain";
+    var py = (f !== null && m !== null) ? y(b.g + 1) + H / 2 : y(b.g + 1) + H;
+    var direct = DIRECT[i] && ((f !== null && DIRECT[f]) || (m !== null && DIRECT[m]));
+    el("path", { d: "M" + X[i] + " " + py + " V" + y(b.g), "class": "edge" + (unsure ? " uncertain" : direct ? " direct" : "") });
+    if (f !== null && m !== null) el("line", { x1: X[f] + W / 2, x2: X[m] - W / 2, y1: py, y2: py, "class": "marriage" });
   });
-  nodes = {};
+  nodes = [];
   // Extended view: brothers and sisters, each a small box joined to the ancestor's box
-  Object.keys(X).forEach(function (id) {
-    var list = sibsOf(id); if (!list.length) return;
-    var side = sideOf(id), top = y(G[id]), cy = top + H / 2;
-    var far = side > 0 ? X[id] + W / 2 + list.length * (SW + SG) : X[id] - W / 2 - list.length * (SW + SG);
-    el("line", { x1: X[id] + side * W / 2, x2: far + (side > 0 ? -SW / 2 : SW / 2), y1: cy, y2: cy, "class": "sib-link" });
+  Object.keys(X).forEach(function (k) {
+    var bi = +k, id = B[bi].id, list = sibsOf(bi); if (!list.length) return;
+    var side = sideOf(bi), x0 = X[bi], top = y(B[bi].g), cy = top + H / 2;
+    var far = side > 0 ? x0 + W / 2 + list.length * (SW + SG) : x0 - W / 2 - list.length * (SW + SG);
+    el("line", { x1: x0 + side * W / 2, x2: far + (side > 0 ? -SW / 2 : SW / 2), y1: cy, y2: cy, "class": "sib-link" });
     list.forEach(function (it, i) {
-      var left = side > 0 ? X[id] + W / 2 + SG + i * (SW + SG) : X[id] - W / 2 - SG - SW - i * (SW + SG);
+      var left = side > 0 ? x0 + W / 2 + SG + i * (SW + SG) : x0 - W / 2 - SG - SW - i * (SW + SG);
       var stop = top + (H - SH) / 2, key = id + "#" + i;
       var b = el("g", { "class": "sbox" + (it.possible ? " possible" : ""), tabindex: "0", role: "button", "aria-label": it.name + ", brother or sister of " + (P[id].full || P[id].name) + (it.possible ? " (possible)" : "") });
       el("rect", { x: left, y: stop, width: SW, height: SH, rx: 7 }, b);
@@ -343,13 +362,13 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
       if (it.years) el("text", { x: left + SW / 2, y: stop + 37, "text-anchor": "middle", "class": "s-yr" }, b).textContent = clip(it.years, 20);
       b.addEventListener("click", function () { selectSib(id, i); });
       b.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectSib(id, i); } });
-      nodes[key] = b; boxes.push([left, stop, SW, SH]);
+      b.__key = key; nodes.push(b); boxes.push([left, stop, SW, SH]);
     });
   });
   // boxes
-  Object.keys(X).forEach(function (id) {
-    var p = P[id], x = X[id], top = y(G[id]);
-    var g = el("g", { "class": "node" + (DIRECT[id] ? " direct" : "") + (p.living ? " living" : ""), tabindex: "0", role: "button", "aria-label": (p.full || p.name) + ", " + rel(id) });
+  Object.keys(X).forEach(function (k) {
+    var bi = +k, id = B[bi].id, p = P[id], x = X[bi], top = y(B[bi].g);
+    var g = el("g", { "class": "node" + (DIRECT[bi] ? " direct" : "") + (p.living ? " living" : ""), tabindex: "0", role: "button", "aria-label": (p.full || p.name) + ", " + rel(id) + (lines(id) > 1 ? ", shown " + lines(id) + " times" : "") });
     el("rect", { x: x - W / 2, y: top, width: W, height: H, rx: 9, "class": "n-box" }, g);
     if (p.status) el("circle", { cx: x + W / 2 - 11, cy: top + 11, r: 4.5, "class": "s-" + p.status }, g);
     var sub = p.years || (p.place && !p.living);
@@ -369,9 +388,10 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
     }
     g.addEventListener("click", function () { select(id); });
     g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(id); } });
-    nodes[id] = g; boxes.push([x - W / 2, top, W, H]);
+    g.__key = id; nodes.push(g); boxes.push([x - W / 2, top, W, H]);
   });
-  window.__treeLayout = { x: X, gen: G, W: W, H: H, ROW: ROW, boxes: boxes, extended: EXT };
+  var gen = {}; Object.keys(X).forEach(function (k) { gen[k] = B[k].g; });
+  window.__treeLayout = { x: X, gen: gen, W: W, H: H, ROW: ROW, boxes: boxes, extended: EXT };
   }
 
   function sibList(p) {
@@ -384,6 +404,10 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   function sibBlock(p) {
     if (p.siblings && p.siblings.length) return sibList(p);
     return '<p class="sib-note">' + (p.living ? "Living relatives are not listed here." : p.siblings_note ? cited(p.siblings_note) : "No brothers or sisters found in the sources so far.") + '</p>';
+  }
+  function linesNote(id) {
+    var n = lines(id);
+    return n > 1 ? '<p class="sib-note">Reached through ' + n + ' lines of the family, because relatives married each other, so the chart shows this person ' + n + ' times.</p>' : '';
   }
   function personHead(id) {
     var p = P[id];
@@ -426,7 +450,7 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   function selectSib(id, i) {
     var key = id + "#" + i, it = P[id].siblings[i], owner = P[id].full || P[id].name;
     current = key;
-    Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle("sel", k === key); });
+    nodes.forEach(function (n) { n.classList.toggle("sel", n.__key === key); });
     detail.innerHTML = '<div class="d-top"><div><div class="d-rel">Brother or sister of ' + esc(owner) + '</div>' +
       '<div class="name-main">' + esc(it.name) + '</div></div><div class="d-badges">' + (it.years ? '<span class="life">' + esc(it.years) + '</span>' : '') +
       (it.half ? '<span class="chip lead">half-sibling</span>' : '') + (it.possible ? '<span class="chip strong">possible</span>' : '') + '</div></div>' +
@@ -437,9 +461,9 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   }
   function select(id) {
     current = id;
-    Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle("sel", k === id); });
+    nodes.forEach(function (n) { n.classList.toggle("sel", n.__key === id); });
     var p = P[id];
-    detail.innerHTML = personHead(id) + '<p>' + cited(p.text || "") + '</p>' +
+    detail.innerHTML = personHead(id) + '<p>' + cited(p.text || "") + '</p>' + linesNote(id) +
       '<div class="sib-h">Brothers and sisters</div>' + sibBlock(p) +
       '<button class="link" type="button" id="detail-go">See this person in the records</button>';
     document.getElementById("detail-go").addEventListener("click", function () {
@@ -491,11 +515,11 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   // ---- records tab ----
   var rec = '<section><h2>Generation by generation</h2><p class="section-note">Everything known about each person, with the record behind every statement.</p>';
   for (var gg = 1; gg <= MAXG; gg++) {
-    var ids = order.filter(function (k) { return G[k] === gg; }).sort(function (a, b) { return X[a] - X[b]; });
+    var ids = order.filter(function (k) { return G[k] === gg; }).sort(function (a, b) { return X[BOXES[a][0]] - X[BOXES[b][0]]; });
     if (!ids.length) continue;
     rec += '<div class="gen-block"><h3>' + esc(genLabel(gg)) + '</h3>' + ids.map(function (id) {
       var p = P[id];
-      return '<article class="card' + (p.living ? " living" : "") + '" id="rec-' + esc(id) + '">' + personHead(id) + '<p>' + cited(p.text || "") + '</p>' +
+      return '<article class="card' + (p.living ? " living" : "") + '" id="rec-' + esc(id) + '">' + personHead(id) + '<p>' + cited(p.text || "") + '</p>' + linesNote(id) +
         (p.siblings && p.siblings.length ? '<div class="sib-h">Brothers and sisters</div>' + sibList(p) : '') + '</article>';
     }).join("") + '</div>';
   }
@@ -529,7 +553,7 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   function centreTree() {
     requestAnimationFrame(function () {
       var w = svg.getBoundingClientRect().width;
-      if (w > scroller.clientWidth) scroller.scrollLeft = ((X[T.root] - VX) / VW) * w - scroller.clientWidth / 2;
+      if (w > scroller.clientWidth) scroller.scrollLeft = ((X[0] - VX) / VW) * w - scroller.clientWidth / 2;
     });
   }
   function show(name) {
