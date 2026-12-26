@@ -1,6 +1,6 @@
 # Family tree research
 
-A skill for Claude and Codex that builds a deep, verified family tree with you. It asks a few questions about your family, then searches censuses, Jewish community records, gravestones, archives and old newspapers, from Eastern Europe to North Africa and the Middle East. It builds the tree one generation at a time and links every fact to the record it comes from. Confirmed facts are kept apart from leads and family stories.
+A skill for Claude and Codex that builds a deep, verified family tree with you. It asks a few questions about your family, then searches censuses, Jewish community records, gravestones, archives and old newspapers, from Eastern and Central Europe and Italy to North Africa and the Middle East. It builds the tree one generation at a time and links every fact to the record it comes from. Confirmed facts are kept apart from leads and family stories.
 
 Most of the time it works on its own. When a site shows an "I'm not a robot" check, it brings that window to the front and asks you to click.
 
@@ -44,6 +44,10 @@ Only great-grandparents and earlier who have died are sent: names, years, places
 ## Privacy
 
 For people who may still be alive, the skill uses only archival and published records, and never puts addresses, phone numbers, ID numbers or identity documents on the tree page. The tree page is private until you choose to share it, and nothing is sent anywhere else unless you agree to the matching step.
+
+## Contributing
+
+Corrections, sources for more countries and improvements are welcome as issues or pull requests. Thanks to RELnemtzov, tomervipol and moraneden for the latest additions.
 
 ## בעברית בקצרה
 

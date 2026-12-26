@@ -1,17 +1,13 @@
 # Changes
 
 ## 26.12.2026
-- Saved records, if the user wants them: the kick-off asks whether to keep a copy of each cited record in the research folder. A source can then have `"file": "evidence/<name>"`, and the build fails if the file is missing. Citations keep opening the online record; `build_tree.py --link-copies` builds a copy that also links the saved files, for a zip with the `evidence/` folder. Records whose site terms forbid copying, identity documents and records about people who may be alive are not copied. Based on RELnemtzov's #2.
+Contributions from three readers: RELnemtzov, tomervipol and moraneden. Thank you.
 - Relatives who married each other (pedigree collapse): a person reached through two lines of the family keeps one ID and is drawn on each line, instead of failing the build. Selecting any copy shows the same person and lights up every copy; the details say why. Each person's grade follows their best-proven line, so a weak link on one line no longer lowers someone another line proves. Someone who is their own ancestor still fails the build, and a chart that would need over 3,000 boxes is refused. `make_share.py` uses each ancestor's nearest generation, so nobody closer than a great-grandparent is shared. `assets/test-cousin-marriage.json` is a fictional test tree. Reported by tomervipol (#4); the design follows moraneden's #6.
-
-## 17.12.2026
-
-- Added source guides for Italy and the Czech lands, including Antenati, CDEC, Jewish registers, regional and military archives, and newspaper search limits.
-- Added source-note guidance for precise archival and viewer locators, contextual excerpts, source layers, claim-specific citation checks and recorded search coverage. Uses the existing data fields; no renderer or schema change.
-
-## 28.11.2026
-- Second-script names in the tree: a person's `alt` name (the Hebrew name on an English page, for example) is now drawn under their name in the tree box, not only in the details. Boxes grow one row only in trees that use `alt`.
-- Extended view: a button on the tree also draws each ancestor's brothers and sisters as boxes beside them (on the left for men, on the right for everyone else), dashed when `possible`. Selecting one shows their details. The choice is remembered in the browser (`family-tree-extended` in localStorage), and `#extended` in the page address turns it on. The button is hidden when no one has siblings. `check_page.mjs` also checks that no boxes overlap in this view.
+- Extended view: a button on the tree also draws each ancestor's brothers and sisters as boxes beside them (on the left for men, on the right for everyone else), dashed when `possible`. Selecting one shows their details. The choice is remembered in the browser (`family-tree-extended` in localStorage), and `#extended` in the page address turns it on. The button is hidden when no one has siblings. `check_page.mjs` also checks that no boxes overlap in this view (RELnemtzov, #1).
+- Second-script names in the tree: a person's `alt` name (the Hebrew name on an English page, for example) is now drawn under their name in the tree box, not only in the details. Boxes grow one row only in trees that use `alt`. Long alt names are shortened to fit (RELnemtzov, #3).
+- Added source guides for Italy and the Czech lands, including Antenati, CDEC, Jewish registers, regional and military archives, and newspaper search limits (tomervipol, #5).
+- Recording evidence (`references/recording-evidence.md`): exact locators, the layer actually read (image, index or catalogue), excerpts that keep their headings, and search coverage that says what was really examined. Every citation is reopened and checked against the claim it supports; a full source note is kept for records that carry a key or contested link (tomervipol, #5).
+- Saved records, if the user wants them: the kick-off asks whether to keep a copy of each cited record in the research folder. A source can then have `"file": "evidence/<name>"`, and the build fails if the file is missing. Citations keep opening the online record; `build_tree.py --link-copies` builds a copy that also links the saved files, for a zip with the `evidence/` folder. Records whose site terms forbid copying, identity documents and records about people who may be alive are not copied. Based on RELnemtzov's #2.
 
 ## 21.11.2026
 Families from North Africa and the Middle East, after a reader pointed out that the skill assumed Eastern European roots.
