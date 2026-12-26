@@ -105,6 +105,7 @@ h2 { margin: 0 0 6px; font-family: var(--f-display); font-size: 28px; font-weigh
 .tree-svg .t-years { fill: var(--ink); font: 400 11px var(--f-data); }
 .tree-svg .t-place { fill: var(--muted); font: 400 10.5px var(--f-body); }
 .tree-svg .t-alt { fill: var(--accent); font: 500 12px var(--f-body); unicode-bidi: plaintext; }
+.tree-svg .t-alt.small { font-size: 11px; }
 .tree-svg .s-ok { fill: var(--ok); } .tree-svg .s-strong { fill: var(--strong); } .tree-svg .s-lead { fill: var(--lead); }
 .tree-svg .sib { cursor: pointer; outline: none; }
 .tree-svg .sib circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; transition: fill .15s ease; }
@@ -307,8 +308,9 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
     if (p.status) el("circle", { cx: x + W / 2 - 11, cy: top + 11, r: 4.5, "class": "s-" + p.status }, g);
     var sub = p.years || (p.place && !p.living);
     var ty = top + (p.alt ? 0 : (H - 70) / 2), a = p.alt ? 16 : 0;
-    el("text", { x: x, y: ty + (sub ? 25 : p.alt ? 34 : 41), "text-anchor": "middle", "class": "t-name" + ((p.name || "").length > 17 ? " small" : "") }, g).textContent = p.name;
-    if (p.alt) el("text", { x: x, y: ty + (sub ? 41 : 52), "text-anchor": "middle", "class": "t-alt" }, g).textContent = p.alt;
+    el("text", { x: x, y: ty + (sub ? (p.alt ? 25 : 26) : p.alt ? 34 : 41), "text-anchor": "middle", "class": "t-name" + ((p.name || "").length > 17 ? " small" : "") }, g).textContent = p.name;
+    // a long alt name is shortened to fit the box; the details panel shows it in full
+    if (p.alt) el("text", { x: x, y: ty + (sub ? 41 : 52), "text-anchor": "middle", "class": "t-alt" + (p.alt.length > 16 ? " small" : "") }, g).textContent = p.alt.length > 22 ? p.alt.slice(0, 21) + "…" : p.alt;
     if (p.years) el("text", { x: x, y: ty + 45 + a, "text-anchor": "middle", "class": "t-years" }, g).textContent = p.years;
     if (p.place && !p.living) el("text", { x: x, y: ty + (p.years ? 60 : 47) + a, "text-anchor": "middle", "class": "t-place" }, g).textContent = p.place;
     if (p.siblings && p.siblings.length) {
