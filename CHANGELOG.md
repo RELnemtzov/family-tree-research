@@ -1,5 +1,10 @@
 # Changes
 
+## 17.12.2026
+
+- Added source guides for Italy and the Czech lands, including Antenati, CDEC, Jewish registers, regional and military archives, and newspaper search limits.
+- Added source-note guidance for precise archival and viewer locators, contextual excerpts, source layers, claim-specific citation checks and recorded search coverage. Uses the existing data fields; no renderer or schema change.
+
 ## 28.11.2026
 - Second-script names in the tree: a person's `alt` name (the Hebrew name on an English page, for example) is now drawn under their name in the tree box, not only in the details. Boxes grow one row only in trees that use `alt`.
 - Extended view: a button on the tree also draws each ancestor's brothers and sisters as boxes beside them (on the left for men, on the right for everyone else), dashed when `possible`. Selecting one shows their details. The choice is remembered in the browser (`family-tree-extended` in localStorage), and `#extended` in the page address turns it on. The button is hidden when no one has siblings. `check_page.mjs` also checks that no boxes overlap in this view.
