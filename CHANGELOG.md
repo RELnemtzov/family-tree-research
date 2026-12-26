@@ -11,6 +11,8 @@
 ## 28.11.2026
 - Second-script names in the tree: a person's `alt` name (the Hebrew name on an English page, for example) is now drawn under their name in the tree box, not only in the details. Boxes grow one row only in trees that use `alt`.
 - Extended view: a button on the tree also draws each ancestor's brothers and sisters as boxes beside them (on the left for men, on the right for everyone else), dashed when `possible`. Selecting one shows their details. The choice is remembered in the browser (`family-tree-extended` in localStorage), and `#extended` in the page address turns it on. The button is hidden when no one has siblings. `check_page.mjs` also checks that no boxes overlap in this view.
+- Saved evidence: a source can have `"file": "evidence/<name>"` next to `url`. Citation links then open the saved copy, and hovering shows the online original; the Sources list links the title to the saved copy and adds "saved copy; online original". Citations that open a saved copy show a page icon instead of the arrow, explained in the page key. `build_tree.py` fails the build if the file is missing (`references/tree-json.md`, "Sources").
+- Records are saved by default: every cited record is saved in `evidence/` as it is read, without asking, and its source gets a `file`. Subagents return the saved path in `file` (`references/agents.md`).
 
 ## 21.11.2026
 Families from North Africa and the Middle East, after a reader pointed out that the skill assumed Eastern European roots.
