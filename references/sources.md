@@ -111,8 +111,8 @@ The user creates the accounts and logs in; you then work in your own tabs (see `
   - **JRI-Poland**, for Jewish vital records;
   - **Geneteka**, an index by the Polish Genealogical Society;
   - **szukajwarchiwach.gov.pl**, where the state archives post images.
-- **Hungary and Slovakia**: use FamilySearch's place catalogue for Jewish and civil registers; check the historical jurisdiction, collection dates and gaps for the particular town. German-language entries can name parents and house numbers.
-- **Czech lands**: the National Archives' HBMa Jewish registers, regional archives, military records and newspapers provide routes beyond FamilySearch. See the [detailed guide](czech-lands.md) for navigation, record references and limits on negative searches. Do not apply another jurisdiction's civil-registration start date to a Czech locality.
+- **Hungary and Slovakia**: FamilySearch has Jewish and civil registers from the 1840s onward, and state civil registration from 1895; check its place catalogue for the particular town's years and gaps. Pressburg/Bratislava has rich community records. German-language entries name the parents and the house number.
+- **Czech lands**: the National Archives' HBMa Jewish registers, regional archives, military records and newspapers provide routes beyond FamilySearch, and Prague's community records are rich. See the [detailed guide](czech-lands.md) for navigation, record references and limits on negative searches. Do not apply another jurisdiction's civil-registration start date to a Czech locality.
 - **Austria**: GenTeam (free login) has indexes of the Vienna Jewish community's registers and others. The Vienna Jewish community (IKG Wien) answers record requests. Lehmann's annual address books for Vienna are digitised by the Vienna City Library.
 - **Germany**:
   - **Civil registers** from 1876 (1874 in Prussia), held by local registry offices and, for older years, by city and state archives. Many are on Ancestry.

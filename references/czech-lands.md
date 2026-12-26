@@ -24,7 +24,7 @@ The [SOA Litoměřice digital reading room](https://digi.soalitomerice.cz/digita
 - A catalogue description is evidence that a unit is described, not that the named person occurs in it. Check whether digital copies are attached. A search of descriptions does not search the names handwritten inside an undigitised register.
 - Read the inventory introduction for changes of jurisdiction, record codes and known losses. Do not assume a court or code stayed the same across periods.
 
-For a missing soldier, investigate the spouse's later vital records and judicial death-declaration records as well as military databases. In the Most court inventory, for example, edictal registers are described under T and M for different periods. Use the actual catalogue and jurisdiction for the case; this is not a universal Czech shelfmark rule.
+For a missing soldier, investigate the spouse's later vital records and judicial death-declaration records as well as military databases. A court's inventory may file the same kind of register under different codes in different periods; use the actual catalogue and jurisdiction for the case.
 
 An opening notice, final declaration, court-assigned death date and actual death date are different findings. A widow designation gives information about the spouse's recorded status by that date, not the date or circumstances of death or proof that a judicial declaration occurred.
 
@@ -48,6 +48,6 @@ Also check the relevant databases at VÚA/VHA and the [ICRC First World War pris
 - **[ANNO](https://anno.onb.ac.at/anno-suche/complex):** set explicit dates and, where appropriate, the newspaper title. Proximity queries such as `"Example Todeserklärung"~50` find notices despite intervening words, but may also combine different people or adjacent columns. Read the notice in context and inspect the page image before citing it. Preserve title, date, page and column.
 - **[Czech Digital Library/Kramerius](https://www.digitalniknihovna.cz/):** select the participating library and inspect the publication's actual available issues. Different libraries and access levels can expose different material. A title's overall publication years do not establish that those years are digitised, searchable or accessible in that interface.
 
-For negative results, log the query, dates, selected titles, result count and pages/images inspected. If a search covering a decade exposes images from only one year, describe that limited coverage. A related word in a different article, or a lawyer named Freund in someone else's case, is not a personal match.
+For negative results, log the query, dates, selected titles, result count and pages/images inspected. If a search covering a decade exposes images from only one year, describe that limited coverage. A surname that is also a common word (Freund, Klein, Weiss) matches unrelated text, such as a different article or someone else's case; read it before treating it as a match.
 
 For records that are not online, draft a request quoting the exact references and identity details. Ask for the personal entry and, if applicable, the final decision and surviving case file. See [sources.md, section 10](sources.md#10-archive-requests-ordering-what-is-not-online).

@@ -45,7 +45,7 @@ A primary record was made at the time, by someone in a position to know, usually
 
 An index or transcription points you to a record but is not the record itself. When an image exists, cite the image page and quote it. When only the index is available, say "index only; image not seen".
 
-Keep the exact locator and the layer actually read in a source note; see [recording-evidence.md](recording-evidence.md). Check each claim separately: a confirmed parent link does not establish an uncited death date, occupation or migration route. In an indexed family or passenger record, identify whose role each name, date and place describes before assigning it to a person.
+Record the exact locator and the layer actually read (image, index or catalogue); for key or contested links keep a source note, see [recording-evidence.md](recording-evidence.md). Check each claim separately: a confirmed parent link does not establish an uncited death date, occupation or migration route. In an indexed family or passenger record, identify whose role each name, date and place describes before assigning it to a person.
 
 ## 3. Proof chains ("is there official proof?")
 

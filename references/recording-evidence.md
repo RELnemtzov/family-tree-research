@@ -2,9 +2,9 @@
 
 A working link is not enough: it must open the intended record and the record must support the particular claim. Use these notes alongside [evidence.md](evidence.md). They use the existing `sources`, `searched`, `questions` and text fields; they do not introduce a new `tree.json` schema or require a particular image viewer.
 
-## A source note for each cited record
+## Source notes for key records
 
-Keep a Markdown note such as `docs/source-notes/MAR1921.md`, keyed to the source ID in `tree.json`. Use one note per record, with separate claim rows where it supports several people or facts. The following is a **fictional example**, not an archive finding:
+For a record that carries a key or contested link (a proof chain, a conflict, a request for official proof), keep a Markdown note such as `docs/source-notes/MAR1921.md`, keyed to the source ID in `tree.json`. Other records need only the exact locator in the source's `title` and the claim check below. Use one note per record, with separate claim rows where it supports several people or facts. The following is a **fictional example**, not an archive finding:
 
 ```markdown
 # MAR1921
@@ -15,8 +15,8 @@ Archival locator: fonds X, series Y, register Z, folio 12 verso, entry 14
 Viewer locator: image 27; PDF page 29 (1-based); printed page 12v
 Layer actually read: original register image
 Access: public image; no login
-Preserved original: docs/originals/MAR1921.pdf, if copying is permitted
-Excerpt: docs/excerpts/MAR1921-row.png
+Preserved original: evidence/MAR1921.pdf, if the user keeps copies and copying is permitted
+Excerpt: evidence/excerpts/MAR1921-row.png
 Crop: source PDF page 29; x=80, y=410, width=900, height=180 pixels
 Render: 150 dpi; page as originally oriented; no rotation or contrast change
 Context: header excerpt retained from the same page at the same x range

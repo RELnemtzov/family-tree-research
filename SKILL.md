@@ -139,7 +139,7 @@ The records that name parents are the stepping stones:
 For each finding, before it goes on the page:
 
 - Open the record (the image if there is one) and read it yourself. Note the exact words, the date, the place, and who else is named.
-- Keep a source note keyed to its source ID, with the archival reference, exact page/image/entry, source layer actually read and access limits. If using an excerpt, preserve its headings and context and record how it was made. Reopen the citation to check both the destination and the claim it supports; see `references/recording-evidence.md`.
+- Reopen the citation as a reader would: check that it lands on the record itself, and that the record supports this particular claim for this person's role in it. Put the exact locator (image, page, entry) in the source's `title`. For a record that carries a key or contested link (a proof chain, a conflict, a request for official proof), also keep a source note; see `references/recording-evidence.md`.
 - Check that it fits: age, place, spouse, other children. One mismatch is a reason to keep it as a Lead and say why.
 - Grade the person: Confirmed, Strong or Lead. Grade the line to their parents too: set `"link": "uncertain"` on the child when that link is not proven, and the chart draws it dashed.
 - Grade each person on their own records, and let `build_tree.py` apply the weakest-link rule. A rabbi written about in newspapers and books keeps his own grade, Confirmed, in `tree.json`; if his only link to the user runs through a granddaughter graded Strong, the page shows him as Strong and says why. Don't lower his `status` by hand, or he won't rise when a record confirms her.
